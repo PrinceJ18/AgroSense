@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Prediction History — AgroSense{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 pb-4" style="border-bottom: 1px solid var(--border-hairline);">
+        <div>
+            <p class="eyebrow-mono mb-1">Saved History</p>
+            <h1 class="h2 fw-semibold mb-0" style="letter-spacing: -0.025em;">Prediction History</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-primary">New Leaf Scan</a>
+            <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline">New Soil Check</a>
+        </div>
+    </div>
+
+    <!-- Leaf Disease Screening Logs -->
+    <section class="d-flex flex-column gap-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h5 fw-semibold mb-0">Leaf Disease Screening Logs</h2>
+            <span class="agro-badge agro-badge-kb">{{ disease_logs|length }} RECORDS</span>
+        </div>
+
+        <div class="agro-table-wrap">
+            <table class="agro-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Predicted Class</th>
+                        <th>Confidence (%)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in disease_logs %}
+                        <tr>
+                            <td class="font-mono-data" style="color: var(--text-muted);">#{{ log.prediction_id }}</td>
+                            <td class="fw-medium">{{ log.predicted_class.replace('___', ' — ').replace('_', ' ') }}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <span class="font-mono-data fw-medium">{{ '%.2f'|format(log.confidence) }}%</span>
+                                    {% if log.confidence < 60 %}
+                                        <span class="agro-badge agro-badge-lowconf">&lt;60%</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td class="font-mono-data text-nowrap" style="color: var(--text-secondary);">{{ log.created_at }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 font-mono-data" style="color: var(--text-muted);">
+                                No disease screening records found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Fertilizer Recommendation Logs -->
+    <section class="d-flex flex-column gap-2 mt-2">
+        <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h5 fw-semibold mb-0">Fertilizer Recommendation Logs</h2>
+            <span class="agro-badge agro-badge-kb">{{ fert_logs|length }} RECORDS</span>
+        </div>
+
+        <div class="agro-table-wrap">
+            <table class="agro-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Crop</th>
+                        <th>Soil</th>
+                        <th>N-P-K (pH)</th>
+                        <th>Recommended Fertilizer</th>
+                        <th>Rule Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in fert_logs %}
+                        <tr>
+                            <td class="font-mono-data" style="color: var(--text-muted);">#{{ log.record_id }}</td>
+                            <td class="fw-medium">{{ log.crop }}</td>
+                            <td style="color: var(--text-secondary);">{{ log.soil_type }}</td>
+                            <td class="font-mono-data text-nowrap" style="color: var(--text-secondary);">
+                                {{ log.n }}-{{ log.p }}-{{ log.k }} (pH {{ log.soil_ph }})
+                            </td>
+                            <td class="fw-semibold" style="color: var(--brand-primary);">{{ log.predicted_fertilizer }}</td>
+                            <td>
+                                {% if log.rule_status == 'APPROVED' %}
+                                    <span class="agro-badge agro-badge-approved">Approved</span>
+                                {% elif log.rule_status == 'REJECTED' %}
+                                    <span class="agro-badge agro-badge-rejected">Rejected</span>
+                                {% elif log.rule_status == 'APPROVED_WITH_ADVISORY' %}
+                                    <span class="agro-badge agro-badge-advisory">Approved with Advisory</span>
+                                {% else %}
+                                    <span class="agro-badge agro-badge-advisory">{{ log.rule_status.replace('_', ' ').title() }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="font-mono-data text-nowrap" style="color: var(--text-secondary);">{{ log.created_at }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4 font-mono-data" style="color: var(--text-muted);">
+                                No fertilizer recommendation records found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

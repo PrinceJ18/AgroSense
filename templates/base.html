@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgroSense — Smart Crop Health &amp; Sustainable Fertilizer System{% endblock %}</title>
+    <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="agro-shell">
+        <!-- Sticky Clinical Top Navbar -->
+        <header class="agro-navbar">
+            <div class="agro-container agro-navbar-inner">
+                <a class="agro-brand" href="{{ url_for('main.home') }}">
+                    <img
+                        src="{{ url_for('static', filename='images/logo.png') }}"
+                        alt="AgroSense"
+                        class="agro-brand-logo"
+                    >
+                    <span class="agro-brand-name">AgroSense</span>
+                    <span class="agro-brand-tag">Crop Health &amp; Soil Advisory</span>
+                </a>
+
+                <nav class="agro-nav-links" aria-label="Primary navigation">
+                    <a
+                        class="agro-nav-link {% if request.endpoint == 'main.home' %}is-active{% endif %}"
+                        href="{{ url_for('main.home') }}"
+                    >Overview</a>
+                    <a
+                        class="agro-nav-link {% if request.endpoint == 'main.dashboard' %}is-active{% endif %}"
+                        href="{{ url_for('main.dashboard') }}"
+                    >Dashboard</a>
+                    <a
+                        class="agro-nav-link {% if request.endpoint == 'disease.detect_disease' %}is-active{% endif %}"
+                        href="{{ url_for('disease.detect_disease') }}"
+                    >Leaf Scanner</a>
+                    <a
+                        class="agro-nav-link {% if request.endpoint == 'fertilizer.recommend_fertilizer' %}is-active{% endif %}"
+                        href="{{ url_for('fertilizer.recommend_fertilizer') }}"
+                    >Fertilizer</a>
+                    <a
+                        class="agro-nav-link {% if request.endpoint == 'main.history' %}is-active{% endif %}"
+                        href="{{ url_for('main.history') }}"
+                    >History</a>
+                    <a
+                        class="agro-nav-link {% if request.endpoint == 'main.about' %}is-active{% endif %}"
+                        href="{{ url_for('main.about') }}"
+                    >About</a>
+                </nav>
+
+                <div class="agro-nav-actions">
+                    <button
+                        type="button"
+                        class="agro-theme-toggle"
+                        id="themeToggleBtn"
+                        aria-label="Switch to dark mode"
+                        aria-pressed="false"
+                        title="Switch to dark mode"
+                    >
+                        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                    </button>
+                    <a
+                        class="btn-agro-primary d-none d-sm-inline-flex"
+                        href="{{ url_for('disease.detect_disease') }}"
+                    >Run Leaf Scan</a>
+                    <button
+                        type="button"
+                        class="agro-mobile-toggle"
+                        id="mobileNavToggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="mobileNavSheet"
+                        aria-expanded="false"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Hairline Slide-Down Menu Sheet -->
+            <nav class="agro-mobile-sheet" id="mobileNavSheet" aria-label="Mobile navigation">
+                <a class="agro-mobile-link {% if request.endpoint == 'main.home' %}is-active{% endif %}" href="{{ url_for('main.home') }}">Overview</a>
+                <a class="agro-mobile-link {% if request.endpoint == 'main.dashboard' %}is-active{% endif %}" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                <a class="agro-mobile-link {% if request.endpoint == 'disease.detect_disease' %}is-active{% endif %}" href="{{ url_for('disease.detect_disease') }}">Leaf Scanner</a>
+                <a class="agro-mobile-link {% if request.endpoint == 'fertilizer.recommend_fertilizer' %}is-active{% endif %}" href="{{ url_for('fertilizer.recommend_fertilizer') }}">Fertilizer Advisor</a>
+                <a class="agro-mobile-link {% if request.endpoint == 'main.history' %}is-active{% endif %}" href="{{ url_for('main.history') }}">History</a>
+                <a class="agro-mobile-link {% if request.endpoint == 'main.about' %}is-active{% endif %}" href="{{ url_for('main.about') }}">About</a>
+            </nav>
+        </header>
+
+        <!-- Main Page Content -->
+        <main class="agro-container agro-main">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="agro-flash-stack" role="status" aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="agro-alert agro-alert-{{ category if category in ['danger', 'error', 'warning', 'success', 'info'] else 'info' }}">
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="agro-footer">
+            <div class="agro-container agro-footer-inner">
+                <p class="mb-0">
+                    <strong>Educational Screening Disclaimer:</strong> AgroSense provides preliminary leaf screening and soil-nutrient guidance only. It does not replace certified laboratory soil assays, pathological diagnosis, or consultation with a local Krishi Vigyan Kendra (KVK). Automated chemical pesticide dosages are excluded.
+                </p>
+                <span class="font-mono-data text-uppercase" style="font-size: 0.6875rem; color: var(--text-muted); white-space: nowrap;">
+                    AgroSense
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating AI Krishi Assistant Trigger Button -->
+    <button
+        type="button"
+        class="chat-fab"
+        id="chatToggleBtn"
+        aria-label="Toggle AI Krishi Assistant"
+        aria-controls="chatPanel"
+        aria-expanded="false"
+    >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-fab-label">Ask Krishi AI</span>
+    </button>
+
+    <!-- Slide-Over AI Krishi Assistant Drawer -->
+    <section
+        class="chat-panel"
+        id="chatPanel"
+        role="dialog"
+        aria-modal="false"
+        aria-label="AI Krishi Assistant"
+    >
+        <div class="chat-panel-header">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="AgroSense"
+                    style="height: 24px; width: 24px; object-fit: contain;"
+                >
+                <div>
+                    <h2 class="mb-0 text-white" style="font-size: 0.875rem; font-weight: 600;">AI Krishi Assistant</h2>
+                    <span class="font-mono-data" style="font-size: 0.625rem; color: #d1d5db; text-transform: uppercase;">
+                        Verified Agricultural Guidance
+                    </span>
+                </div>
+            </div>
+            <button
+                type="button"
+                id="chatCloseBtn"
+                aria-label="Close AI Krishi Assistant"
+                class="btn btn-sm p-1 text-white border-0 bg-transparent"
+            >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+            <div class="chat-bubble chat-bubble-bot">
+                Hello! I am your AgroSense AI Krishi Assistant. Ask me about central government agricultural schemes, non-chemical Tomato/Potato disease prevention, or soil fertilizer sustainability.
+                <div class="chat-bubble-meta">
+                    <span class="chat-source-text">SRC: KNOWLEDGE BASE</span>
+                    <span class="agro-badge agro-badge-kb">VERIFIED GUIDE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-chips-bar">
+            <p class="font-mono-data mb-1" style="font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
+                Quick Questions
+            </p>
+            <div class="d-flex flex-wrap gap-1">
+                <button type="button" class="quick-chip" data-msg="New government schemes">New government schemes</button>
+                <button type="button" class="quick-chip" data-msg="How does PMFBY work?">How does PMFBY work?</button>
+                <button type="button" class="quick-chip" data-msg="Soil Health Card benefits">Soil Health Card benefits</button>
+                <button type="button" class="quick-chip" data-msg="Prevent Tomato Early Blight naturally">Prevent Tomato Early Blight naturally</button>
+                <button type="button" class="quick-chip" data-msg="How to prevent Late Blight naturally?">How to prevent Late Blight naturally?</button>
+            </div>
+        </div>
+
+        <form class="chat-footer" id="chatForm" novalidate>
+            <div class="d-flex align-items-center gap-2">
+                <input
+                    type="text"
+                    id="chatInput"
+                    class="form-control flex-grow-1"
+                    maxlength="600"
+                    placeholder="Ask about schemes, diseases, soil..."
+                    autocomplete="off"
+                    aria-label="Ask AI Krishi Assistant"
+                >
+                <button
+                    type="submit"
+                    id="chatSendBtn"
+                    class="btn-agro-ink px-3"
+                    style="min-height: 42px; border-radius: 6px;"
+                    aria-label="Send message"
+                >Send</button>
+            </div>
+            <p class="chat-disclaimer">
+                Note: Educational summaries only. Verify official scheme deadlines on government portals and consult a local KVK agronomist before field treatments.
+            </p>
+        </form>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

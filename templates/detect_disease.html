@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% block title %}Leaf Disease Scanner — AgroSense{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <div class="pb-4" style="border-bottom: 1px solid var(--border-hairline);">
+        <p class="eyebrow-mono mb-1">Leaf Disease Screening</p>
+        <h1 class="h2 fw-semibold mb-1" style="letter-spacing: -0.025em;">Dual-Mode Leaf Disease Scanner</h1>
+        <p class="small mb-0" style="color: var(--text-secondary);">
+            Screen Tomato and Potato foliage via standard image upload or live WebRTC camera preview.
+        </p>
+    </div>
+
+    <!-- 2-Column Clinical Split Sheet -->
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div class="agro-card overflow-hidden">
+                <!-- Server-side Error Banner (Critical fix) -->
+                {% if error %}
+                    <div class="p-3 pb-0">
+                        <div class="agro-alert agro-alert-danger" role="alert">
+                            <span><strong>Screening Error:</strong> {{ error }}</span>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Mode Tabs -->
+                <ul class="nav nav-tabs px-3 pt-2" id="screeningTabs" role="tablist" style="background: var(--bg-subtle); border-bottom: 1px solid var(--border-hairline);">
+                    <li class="nav-item" role="presentation">
+                        <button
+                            class="nav-link active fw-medium"
+                            id="upload-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#upload-pane"
+                            type="button"
+                            role="tab"
+                            aria-controls="upload-pane"
+                            aria-selected="true"
+                            style="font-size: 0.84rem;"
+                        >Upload Leaf Image</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button
+                            class="nav-link fw-medium"
+                            id="camera-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#camera-pane"
+                            type="button"
+                            role="tab"
+                            aria-controls="camera-pane"
+                            aria-selected="false"
+                            style="font-size: 0.84rem;"
+                        >Live Camera Scanner</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content p-4">
+                    <!-- Tab A: Upload Leaf Image -->
+                    <div class="tab-pane fade show active" id="upload-pane" role="tabpanel" aria-labelledby="upload-tab">
+                        <div id="uploadErrorBox" class="agro-alert agro-alert-danger d-none mb-3" role="alert"></div>
+
+                        <form
+                            id="uploadForm"
+                            action="{{ url_for('disease.detect_disease') }}"
+                            method="POST"
+                            enctype="multipart/form-data"
+                            class="d-flex flex-column gap-3"
+                        >
+                            <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Select leaf photo to upload">
+                                <p class="font-display fw-semibold mb-1" style="font-size: 1.05rem;">
+                                    Drag &amp; drop a leaf photo here, or click to browse
+                                </p>
+                                <p class="font-mono-data mb-3" style="font-size: 0.72rem; color: var(--text-muted);">
+                                    ACCEPTED FORMATS: .JPG, .JPEG, .PNG &middot; MAX 5 MB
+                                </p>
+                                <span class="btn-agro-outline">Choose Leaf Photo</span>
+                                <input
+                                    type="file"
+                                    name="leaf_image"
+                                    id="fileInput"
+                                    class="d-none"
+                                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                                    capture="environment"
+                                >
+                            </div>
+
+                            <div id="previewContainer" class="agro-card-sage p-3 d-none">
+                                <div class="d-flex flex-column flex-sm-row align-items-center gap-3">
+                                    <img
+                                        id="imagePreview"
+                                        src="#"
+                                        alt="Selected leaf preview"
+                                        style="width: 150px; height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-sage);"
+                                    >
+                                    <div class="flex-grow-1 text-center text-sm-start">
+                                        <p class="eyebrow-mono mb-1">Ready For Screening</p>
+                                        <p id="fileNameDisplay" class="fw-medium mb-1 text-break" style="font-size: 0.9rem;"></p>
+                                        <p id="fileSizeDisplay" class="font-mono-data small mb-3" style="color: var(--text-muted);"></p>
+                                        <button type="button" id="removeFileBtn" class="btn-agro-danger">Remove Photo</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submitUploadBtn" class="btn-agro-primary w-100 py-2" disabled>
+                                Run Disease Screening
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tab B: Live Camera Scanner -->
+                    <div class="tab-pane fade" id="camera-pane" role="tabpanel" aria-labelledby="camera-tab">
+                        <div id="cameraErrorBox" class="agro-alert agro-alert-warning d-none mb-3" role="alert"></div>
+
+                        <div class="lens-viewfinder mb-3" id="lensViewfinder">
+                            <video id="cameraFeed" autoplay playsinline muted class="w-100 h-100" style="object-fit: cover;"></video>
+                            <canvas id="cropCanvas" width="224" height="224" class="d-none"></canvas>
+
+                            <div class="lens-reticle" aria-hidden="true">
+                                <div class="reticle-corner top-left"></div>
+                                <div class="reticle-corner top-right"></div>
+                                <div class="reticle-corner bottom-left"></div>
+                                <div class="reticle-corner bottom-right"></div>
+                                <div class="scanner-sweep-line"></div>
+                            </div>
+
+                            <div class="lens-hud">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                    <span class="agro-badge agro-badge-approved" id="hudDiagnosisBadge">Camera Ready</span>
+                                    <span class="font-mono-data" id="hudConfidenceBadge" style="font-size: 0.75rem; color: #86efac;">--%</span>
+                                </div>
+                                <p class="mb-0 text-truncate" id="hudSummaryText" style="font-size: 0.75rem; color: #d1d5db;">
+                                    Click Start Camera and center a single leaf.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <button type="button" class="btn-agro-primary" id="startCamBtn">Start Camera</button>
+                            <button type="button" class="btn-agro-ink" id="captureAndSaveBtn" disabled>Capture &amp; View Full Care Guide</button>
+                            <button type="button" class="btn-agro-danger" id="stopCamBtn" disabled>Stop Camera</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Specimen Capture Protocol -->
+        <aside class="col-lg-4">
+            <div class="agro-card-sage p-4 d-flex flex-column gap-4">
+                <div>
+                    <p class="eyebrow-mono mb-1">Specimen Protocol</p>
+                    <h2 class="h6 fw-semibold mb-2">Supported Classes (6)</h2>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-1" style="color: var(--text-secondary);">
+                        <li>&bull; Tomato &mdash; Healthy</li>
+                        <li>&bull; Tomato &mdash; Early Blight</li>
+                        <li>&bull; Tomato &mdash; Late Blight</li>
+                        <li>&bull; Potato &mdash; Healthy</li>
+                        <li>&bull; Potato &mdash; Early Blight</li>
+                        <li>&bull; Potato &mdash; Late Blight</li>
+                    </ul>
+                </div>
+
+                <div class="pt-3" style="border-top: 1px solid var(--border-sage);">
+                    <h3 class="h6 fw-semibold mb-2">Capture Quality Tips</h3>
+                    <ul class="small mb-0 ps-3 d-flex flex-column gap-1" style="color: var(--text-secondary);">
+                        <li>Center one leaf inside the 224&times;224 reticle.</li>
+                        <li>Use even daylight; avoid harsh glare or blur.</li>
+                        <li>Scores below <strong>60%</strong> trigger a low-confidence advisory.</li>
+                        <li>Live preview runs in memory with zero DB writes until Capture.</li>
+                    </ul>
+                </div>
+
+                <div class="pt-3 small" style="border-top: 1px solid var(--border-sage); color: var(--text-secondary);">
+                    <strong style="color: var(--text-primary);">Non-Chemical Scope:</strong> Results display preventive care only and never prescribe chemical pesticide dosages.
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

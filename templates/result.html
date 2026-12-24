@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% block title %}Screening Result — AgroSense{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 pb-4" style="border-bottom: 1px solid var(--border-hairline);">
+        <div>
+            <p class="eyebrow-mono mb-1">
+                {% if type == 'disease' %}Clinical Report / Leaf Pathology{% else %}Clinical Report / Soil Advisory{% endif %}
+            </p>
+            <h1 class="h2 fw-semibold mb-0" style="letter-spacing: -0.025em;">
+                {% if type == 'disease' %}Leaf Disease Screening Result{% else %}Fertilizer Advisory Result{% endif %}
+            </h1>
+        </div>
+        <a href="{{ url_for('main.dashboard') }}" class="btn-agro-outline">Back to Dashboard</a>
+    </div>
+
+    {% if type == 'disease' %}
+        <div class="row g-4 align-items-start">
+            <!-- Specimen Preview -->
+            <div class="col-lg-5">
+                <div class="agro-card-subtle p-3">
+                    <img
+                        src="{{ image_url }}"
+                        alt="Screened leaf specimen"
+                        class="img-fluid w-100 rounded"
+                        style="aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--border-sage);"
+                    >
+                    <div class="d-flex justify-content-between font-mono-data mt-2 px-1" style="font-size: 0.6875rem; color: var(--text-muted);">
+                        <span>INPUT: 224&times;224 RGB</span>
+                        <span>SCREENING ONLY</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Findings -->
+            <div class="col-lg-7">
+                <div class="agro-card p-4 d-flex flex-column gap-4">
+                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                        <div>
+                            <p class="font-mono-data mb-1" style="font-size: 0.72rem; color: var(--text-muted);">
+                                {{ result.class_name.replace('___', ' — ').replace('_', ' ') }}
+                            </p>
+                            <h2 class="h3 fw-semibold mb-0">
+                                {% if kb %}{{ kb['title'] }}{% else %}{{ result.class_name.replace('___', ' — ').replace('_', ' ') }}{% endif %}
+                            </h2>
+                        </div>
+                        {% if result.low_confidence %}
+                            <span class="agro-badge agro-badge-lowconf">LOW CONFIDENCE (&lt;60%)</span>
+                        {% elif 'healthy' in result.class_name.lower() %}
+                            <span class="agro-badge agro-badge-approved">HEALTHY</span>
+                        {% else %}
+                            <span class="agro-badge agro-badge-advisory">SCREENING FLAG</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Confidence Progress Bar -->
+                    <div>
+                        <div class="d-flex justify-content-between font-mono-data mb-1" style="font-size: 0.78rem;">
+                            <span style="color: var(--text-secondary);">MODEL CONFIDENCE</span>
+                            <strong class="{{ 'agro-score-warn' if result.low_confidence else 'agro-score-ok' }}">
+                                {{ '%.2f'|format(result.confidence) }}%
+                            </strong>
+                        </div>
+                        <div class="progress" style="height: 10px; background: var(--bg-chip); border-radius: 999px;">
+                            <div
+                                class="progress-bar {{ 'agro-bar-warn' if result.low_confidence else 'agro-bar-ok' }}"
+                                role="progressbar"
+                                aria-valuenow="{{ result.confidence }}"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                style="width: {{ result.confidence }}%; border-radius: 999px;"
+                            ></div>
+                        </div>
+                    </div>
+
+                    {% if result.low_confidence %}
+                        <div class="agro-alert agro-alert-warning" role="alert">
+                            <span>
+                                <strong>Low-Confidence Screening (&lt;60%):</strong> Capture a clearer, well-lit photograph focused on a single Tomato or Potato leaf before interpreting this preliminary output.
+                            </span>
+                        </div>
+                    {% endif %}
+
+                    {% if kb %}
+                        <div class="pt-3 d-flex flex-column gap-3" style="border-top: 1px solid var(--border-hairline);">
+                            <div>
+                                <p class="eyebrow-mono mb-1" style="color: var(--text-muted);">Observed Symptoms</p>
+                                <p class="mb-0" style="color: var(--text-primary);">{{ kb['symptoms'] }}</p>
+                            </div>
+                            <div>
+                                <p class="eyebrow-mono mb-1" style="color: var(--text-muted);">Non-Chemical Preventive Care</p>
+                                <p class="mb-0" style="color: var(--text-primary);">{{ kb['preventive_care'] }}</p>
+                            </div>
+                        </div>
+                        <div class="agro-card-sage p-3 small" style="color: var(--text-secondary);">
+                            <strong style="color: var(--text-primary);">Disclaimer:</strong> {{ kb['disclaimer'] }}
+                        </div>
+                    {% else %}
+                        <div class="agro-card-subtle p-3 pt-3 d-flex flex-column gap-2" style="border-color: var(--border-sage);">
+                            <p class="eyebrow-mono mb-0">General Non-Chemical Preventive Guidance</p>
+                            <p class="small mb-0" style="color: var(--text-secondary);">
+                                Detailed care notes for this condition are currently unavailable. Follow general non-chemical preventive hygiene—remove severely affected leaves, avoid overhead watering, and consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for tailored guidance.
+                            </p>
+                        </div>
+                        <div class="agro-card-sage p-3 small" style="color: var(--text-secondary);">
+                            <strong style="color: var(--text-primary);">Educational Screening Disclaimer:</strong> This prediction is a preliminary aid only and does not replace pathological diagnosis. No chemical pesticide dosages are prescribed.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Fertilizer Advisory Mode -->
+        <div class="agro-card p-4 p-md-5 d-flex flex-column gap-4">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 pb-4" style="border-bottom: 1px solid var(--border-hairline);">
+                <div>
+                    <p class="eyebrow-mono mb-1" style="color: var(--text-muted);">Recommended Category</p>
+                    <h2 class="h1 fw-semibold mb-1" style="letter-spacing: -0.025em;">{{ pred_fert }}</h2>
+                    {% if kb %}
+                        <p class="font-mono-data small mb-0" style="color: var(--brand-primary);">{{ kb['nutrient_profile'] }}</p>
+                    {% endif %}
+                </div>
+
+                {% if validation.status == 'APPROVED' %}
+                    <span class="agro-badge agro-badge-approved">Approved</span>
+                {% elif validation.status == 'REJECTED' %}
+                    <span class="agro-badge agro-badge-rejected">Rejected</span>
+                {% elif validation.status == 'APPROVED_WITH_ADVISORY' %}
+                    <span class="agro-badge agro-badge-advisory">Approved with Advisory</span>
+                {% else %}
+                    <span class="agro-badge agro-badge-advisory">{{ validation.status.replace('_', ' ').title() }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Submitted Telemetry Readout Strip -->
+            <div class="row g-2">
+                {% for label, value in [('CROP', crop), ('SOIL', soil), ('N', n), ('P', p), ('K', k), ('SOIL pH', ph)] %}
+                    <div class="col-4 col-md-2">
+                        <div class="agro-card-subtle p-2 px-3">
+                            <p class="font-mono-data mb-0" style="font-size: 0.625rem; color: var(--text-muted);">{{ label }}</p>
+                            <p class="font-mono-data fw-semibold mb-0 text-truncate" style="font-size: 0.875rem;">{{ value }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if validation.flags %}
+                <div class="agro-alert {{ 'agro-alert-danger' if validation.status == 'REJECTED' else 'agro-alert-warning' }}" role="alert">
+                    <div>
+                        <p class="font-mono-data fw-semibold mb-1" style="font-size: 0.7rem; text-transform: uppercase;">Agronomic Guardrail Flags</p>
+                        <ul class="mb-0 ps-3 small">
+                            {% for flag in validation.flags %}
+                                <li>{{ flag }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if kb %}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="pt-3 h-100" style="border-top: 2px solid var(--border-hairline);">
+                            <p class="eyebrow-mono mb-1" style="color: var(--text-muted);">Suitable Crops</p>
+                            <p class="small mb-0">{{ kb['suitable_crops'] }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="pt-3 h-100" style="border-top: 2px solid var(--border-hairline);">
+                            <p class="eyebrow-mono mb-1" style="color: var(--text-muted);">Usage Notes</p>
+                            <p class="small mb-0">{{ kb['usage_notes'] }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 h-100 agro-card-sage" style="border-top: 2px solid var(--brand-primary);">
+                            <p class="eyebrow-mono mb-1">Sustainability Note</p>
+                            <p class="small mb-0">{{ kb['sustainability_note'] }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="agro-card-subtle p-3 small" style="color: var(--text-secondary);">
+                    Detailed profile notes for this fertilizer are currently unavailable. Follow the recommended soil-test guidance and apply nutrients based on local agronomy advice.
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <!-- Action Bar -->
+    <div class="d-flex flex-wrap gap-2">
+        <a
+            href="{{ url_for('disease.detect_disease') if type == 'disease' else url_for('fertilizer.recommend_fertilizer') }}"
+            class="btn-agro-primary"
+        >Run Another Scan</a>
+        <a href="{{ url_for('main.history') }}" class="btn-agro-outline">View History</a>
+        <a href="{{ url_for('main.dashboard') }}" class="btn-agro-outline">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

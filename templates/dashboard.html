@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — AgroSense{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <!-- Page Header -->
+    <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 pb-4" style="border-bottom: 1px solid var(--border-hairline);">
+        <div>
+            <p class="eyebrow-mono mb-1">Activity Overview</p>
+            <h1 class="h2 fw-semibold mb-0" style="letter-spacing: -0.025em;">Dashboard</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-primary">Run Leaf Scan</a>
+            <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline">Fertilizer Check</a>
+            <a href="{{ url_for('main.history') }}" class="btn-agro-outline">View History</a>
+        </div>
+    </div>
+
+    <!-- Hairline-Divided KPI Strip -->
+    <div class="agro-kpi-strip cols-3">
+        <div class="agro-kpi-cell">
+            <p class="eyebrow-mono" style="color: var(--text-muted);">Total Disease Scans</p>
+            <p class="agro-kpi-value" data-animate-count="{{ disease_count }}">{{ disease_count }}</p>
+            <p class="small mb-0 mt-2" style="color: var(--text-secondary);">
+                Recorded Tomato &amp; Potato foliage screenings
+            </p>
+        </div>
+
+        <div class="agro-kpi-cell">
+            <p class="eyebrow-mono" style="color: var(--text-muted);">Total Fertilizer Scans</p>
+            <p class="agro-kpi-value" data-animate-count="{{ fert_count }}">{{ fert_count }}</p>
+            <p class="small mb-0 mt-2" style="color: var(--text-secondary);">
+                Rule-validated soil NPK &amp; pH evaluations
+            </p>
+        </div>
+
+        <div class="agro-kpi-cell agro-panel-sage">
+            <p class="eyebrow-mono">Quick Actions</p>
+            <div class="d-flex flex-column gap-2 mt-3">
+                <a href="{{ url_for('disease.detect_disease') }}" class="font-mono-data text-decoration-none" style="font-size: 0.78rem; color: var(--brand-primary);">
+                    Screen New Leaf &rarr;
+                </a>
+                <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="font-mono-data text-decoration-none" style="font-size: 0.78rem; color: var(--brand-primary);">
+                    Check Soil Fertilizer &rarr;
+                </a>
+                <a href="{{ url_for('main.history') }}" class="font-mono-data text-decoration-none" style="font-size: 0.78rem; color: var(--brand-primary);">
+                    View Saved History &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Charts -->
+    <div class="row g-4">
+        <div class="col-xl-6">
+            <section class="agro-card agro-panel-subtle p-4 h-100">
+                <div class="mb-3">
+                    <h2 class="h5 fw-semibold mb-1">Disease Class Distribution</h2>
+                    <p class="font-mono-data mb-0" style="font-size: 0.6875rem; color: var(--text-muted);">
+                        Tomato &amp; Potato leaf screening counts
+                    </p>
+                </div>
+
+                {% if disease_count == 0 %}
+                    <div class="agro-card-subtle p-5 text-center">
+                        <p class="font-mono-data small mb-2" style="color: var(--text-muted);">No disease scans logged yet.</p>
+                        <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-outline btn-sm">Start First Scan</a>
+                    </div>
+                {% else %}
+                    <div class="agro-chart-frame">
+                        <img
+                            src="{{ url_for('static', filename='charts/disease_summary.png') }}"
+                            class="img-fluid w-100"
+                            style="border-radius: 4px;"
+                            alt="Disease predictions summary bar chart"
+                        >
+                    </div>
+                {% endif %}
+                <p class="small mb-0 mt-3 pt-3" style="color: var(--text-secondary); border-top: 1px solid var(--border-hairline);">
+                    Counts of confirmed uploads and captured snapshots grouped by predicted class.
+                </p>
+            </section>
+        </div>
+
+        <div class="col-xl-6">
+            <section class="agro-card agro-panel-subtle p-4 h-100">
+                <div class="mb-3">
+                    <h2 class="h5 fw-semibold mb-1">Fertilizer Category Distribution</h2>
+                    <p class="font-mono-data mb-0" style="font-size: 0.6875rem; color: var(--text-muted);">
+                        Fertilizer recommendation counts
+                    </p>
+                </div>
+
+                {% if fert_count == 0 %}
+                    <div class="agro-card-subtle p-5 text-center">
+                        <p class="font-mono-data small mb-2" style="color: var(--text-muted);">No fertilizer evaluations logged yet.</p>
+                        <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline btn-sm">Run Soil Check</a>
+                    </div>
+                {% else %}
+                    <div class="agro-chart-frame">
+                        <img
+                            src="{{ url_for('static', filename='charts/fertilizer_summary.png') }}"
+                            class="img-fluid w-100"
+                            style="border-radius: 4px;"
+                            alt="Fertilizer recommendations summary bar chart"
+                        >
+                    </div>
+                {% endif %}
+                <p class="small mb-0 mt-3 pt-3" style="color: var(--text-secondary); border-top: 1px solid var(--border-hairline);">
+                    Cumulative recommendations across approved, advisory, and rejected soil-pH checks.
+                </p>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

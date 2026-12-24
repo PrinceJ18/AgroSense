@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}About — AgroSense{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4" style="max-width: 52rem;">
+    <div class="pb-4" style="border-bottom: 1px solid var(--border-hairline);">
+        <p class="eyebrow-mono mb-1">About AgroSense</p>
+        <h1 class="h2 fw-semibold mb-2" style="letter-spacing: -0.025em;">Practical crop health and soil guidance</h1>
+        <p class="mb-0" style="color: var(--text-secondary); line-height: 1.6;">
+            AgroSense brings leaf disease screening, soil fertilizer guidance, and Indian government farmer scheme information together in one easy-to-use platform built for everyday field and farm-planning needs.
+        </p>
+    </div>
+
+    <div class="d-flex flex-column">
+        <section class="row g-3 py-4" style="border-bottom: 1px solid var(--border-hairline);">
+            <div class="col-sm-3">
+                <span class="font-mono-data fw-semibold" style="font-size: 0.72rem; color: var(--brand-primary);">LEAF SCREENING</span>
+            </div>
+            <div class="col-sm-9">
+                <h2 class="h5 fw-semibold mb-2">Leaf Disease Screening</h2>
+                <p class="small mb-0" style="color: var(--text-secondary); line-height: 1.6;">
+                    Upload a clear photo or use the live camera scanner to check Tomato and Potato leaves for Early Blight, Late Blight, or healthy foliage. When confidence falls below <strong>60%</strong>, AgroSense asks for a clearer single-leaf photo rather than guessing.
+                </p>
+            </div>
+        </section>
+
+        <section class="row g-3 py-4" style="border-bottom: 1px solid var(--border-hairline);">
+            <div class="col-sm-3">
+                <span class="font-mono-data fw-semibold" style="font-size: 0.72rem; color: var(--brand-primary);">SOIL ADVISORY</span>
+            </div>
+            <div class="col-sm-9">
+                <h2 class="h5 fw-semibold mb-2">Soil Fertilizer Advisor</h2>
+                <p class="small mb-0" style="color: var(--text-secondary); line-height: 1.6;">
+                    Enter your crop, soil type, Nitrogen (N), Phosphorus (P), Potassium (K), and Soil pH readings across 11 supported crops and 5 soil types. Built-in soil-safety checks flag acidic, alkaline, or out-of-range readings with plain-language advisories.
+                </p>
+            </div>
+        </section>
+
+        <section class="row g-3 py-4" style="border-bottom: 1px solid var(--border-hairline);">
+            <div class="col-sm-3">
+                <span class="font-mono-data fw-semibold" style="font-size: 0.72rem; color: var(--brand-primary);">FARMER HELP</span>
+            </div>
+            <div class="col-sm-9">
+                <h2 class="h5 fw-semibold mb-2">AI Krishi Assistant</h2>
+                <p class="small mb-0" style="color: var(--text-secondary); line-height: 1.6;">
+                    Get quick, verified answers about Indian government agricultural schemes, Soil Health Cards, and safe, non-chemical crop care from the floating chat drawer on any page.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <section class="agro-card-sage p-4">
+        <h2 class="h6 fw-semibold mb-2">Responsible Use &amp; Screening Notice</h2>
+        <p class="small mb-2" style="color: var(--text-secondary); line-height: 1.6;">
+            Outdoor lighting, shadows, or busy backgrounds can affect photo screening accuracy. Always inspect plants carefully in the field and treat low-confidence results with caution.
+        </p>
+        <p class="small mb-0" style="color: var(--text-secondary); line-height: 1.6;">
+            <strong style="color: var(--text-primary);">Important Disclaimer:</strong> AgroSense provides preliminary educational screening and soil-nutrient guidance only. It does not replace certified soil laboratory testing or professional diagnosis from a local Krishi Vigyan Kendra (KVK) agronomist. Automated chemical pesticide dosages, brand mixtures, and synthetic spray schedules are strictly excluded.
+        </p>
+    </section>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}
