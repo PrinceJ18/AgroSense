@@ -732,13 +732,360 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     7. Progressive-Enhancement Scroll/Load Reveal Animations
+     ------------------------------------------------------------------------ */
+  function initRevealAnimations() {
+    var items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+
+    function revealAll() {
+      items.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof window.IntersectionObserver !== 'function') {
+      revealAll();
+      return;
+    }
+
+    document.documentElement.classList.add('agro-reveal-ready');
+
+    function revealInViewport() {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      items.forEach(function (el) {
+        if (el.classList.contains('is-visible')) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < vh + 24 && rect.bottom > -24) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    try {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      );
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      requestAnimationFrame(revealInViewport);
+      window.setTimeout(revealInViewport, 1000);
+    } catch (_err) {
+      revealAll();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Animated Ratio & Confidence Progress Bars ([data-animate-width])
+     ------------------------------------------------------------------------ */
+  function initAnimatedBars() {
+    var bars = document.querySelectorAll('[data-animate-width]');
+    if (!bars.length) return;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function applyWidth(el) {
+      var raw = Number(el.getAttribute('data-animate-width'));
+      if (!Number.isFinite(raw)) return;
+      var clamped = Math.max(0, Math.min(100, raw));
+      el.style.width = clamped + '%';
+    }
+
+    if (reduced) {
+      bars.forEach(applyWidth);
+      return;
+    }
+
+    bars.forEach(function (el) {
+      el.style.width = '0%';
+    });
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        bars.forEach(applyWidth);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Live Soil pH Scale & Synchronized Range Sliders
+     ------------------------------------------------------------------------ */
+  function initFertilizerInteractiveControls() {
+    var inputPh = document.getElementById('inputPh');
+    var sliderPh = document.getElementById('sliderPh');
+    var needle = document.getElementById('phScaleNeedle');
+    var readout = document.getElementById('phLiveReadout');
+    var badge = document.getElementById('phZoneBadge');
+    var hint = document.getElementById('phZoneHint');
+    var inlineStatus = document.getElementById('phInlineStatus');
+
+    var pairs = [
+      { inputId: 'inputN', sliderId: 'sliderN', min: 0, max: 140 },
+      { inputId: 'inputP', sliderId: 'sliderP', min: 0, max: 145 },
+      { inputId: 'inputK', sliderId: 'sliderK', min: 0, max: 205 },
+      { inputId: 'inputPh', sliderId: 'sliderPh', min: 3.5, max: 9.5 }
+    ];
+
+    var hasAnyControl = Boolean(needle || sliderPh);
+    if (!hasAnyControl) return;
+
+    function setSliderPct(slider, value, min, max) {
+      if (!slider) return;
+      var clamped = Math.max(min, Math.min(max, value));
+      var pct = ((clamped - min) / (max - min)) * 100;
+      slider.style.setProperty('--range-pct', pct.toFixed(2) + '%');
+    }
+
+    function setBadge(label, modifierClass) {
+      if (!badge) return;
+      badge.textContent = label;
+      badge.className = 'agro-ph-badge ' + modifierClass;
+    }
+
+    function updatePhScale(rawVal) {
+      var trimmed = String(rawVal == null ? '' : rawVal).trim();
+      var numPh = Number(trimmed);
+
+      if (!trimmed || !Number.isFinite(numPh)) {
+        if (needle) {
+          needle.style.left = '50%';
+          needle.classList.add('is-muted');
+        }
+        if (readout) readout.textContent = 'pH --';
+        if (inlineStatus) inlineStatus.textContent = '3.5–9.5';
+        setBadge('Enter pH', 'agro-ph-badge-neutral');
+        if (hint) {
+          hint.textContent = 'Move the slider or type a Soil pH value (3.5 – 9.5) to preview soil balance.';
+        }
+        return;
+      }
+
+      var pct = Math.max(0, Math.min(100, ((numPh - 3.0) / 7.5) * 100));
+      if (needle) {
+        needle.style.left = pct.toFixed(2) + '%';
+        needle.classList.remove('is-muted');
+      }
+      if (readout) readout.textContent = 'pH ' + numPh.toFixed(1);
+
+      if (numPh < 3.5 || numPh > 9.5) {
+        if (inlineStatus) inlineStatus.textContent = 'Outside range';
+        setBadge('Outside Safe Range', 'agro-ph-badge-danger');
+        if (hint) {
+          hint.textContent = 'Outside the supported 3.5–9.5 soil pH range. Please check your Soil Health Card value.';
+        }
+      } else if (numPh < 5.5) {
+        if (inlineStatus) inlineStatus.textContent = 'Acidic';
+        setBadge('Acidic Advisory', 'agro-ph-badge-advisory');
+        if (hint) {
+          hint.textContent = 'Strongly acidic soil (< 5.5). A laboratory soil test and lime amendment review is advised.';
+        }
+      } else if (numPh > 8.0) {
+        if (inlineStatus) inlineStatus.textContent = 'Alkaline';
+        setBadge('Alkaline Advisory', 'agro-ph-badge-advisory');
+        if (hint) {
+          hint.textContent = 'Strongly alkaline soil (> 8.0). A laboratory soil test is advised to avoid nutrient lockup.';
+        }
+      } else {
+        if (inlineStatus) inlineStatus.textContent = 'Optimal';
+        setBadge('Optimal Range', 'agro-ph-badge-optimal');
+        if (hint) {
+          hint.textContent = 'Balanced soil pH (5.5–8.0) supports healthy crop nutrient uptake.';
+        }
+      }
+    }
+
+    pairs.forEach(function (cfg) {
+      var numInput = document.getElementById(cfg.inputId);
+      var slider = document.getElementById(cfg.sliderId);
+      if (!numInput || !slider) return;
+
+      /* Initial hydrate (preserves sticky out-of-range numeric value) */
+      var initRaw = String(numInput.value || '').trim();
+      var initNum = Number(initRaw);
+      if (initRaw && Number.isFinite(initNum)) {
+        var clampedInit = Math.max(cfg.min, Math.min(cfg.max, initNum));
+        slider.value = String(clampedInit);
+        setSliderPct(slider, clampedInit, cfg.min, cfg.max);
+      } else {
+        var fallback = Number(slider.value);
+        if (Number.isFinite(fallback)) {
+          setSliderPct(slider, fallback, cfg.min, cfg.max);
+        }
+      }
+
+      slider.addEventListener('input', function () {
+        var val = Number(slider.value);
+        numInput.value = slider.value;
+        numInput.classList.remove('is-invalid');
+        if (Number.isFinite(val)) {
+          setSliderPct(slider, val, cfg.min, cfg.max);
+        }
+        if (cfg.inputId === 'inputPh') {
+          updatePhScale(slider.value);
+        }
+      });
+
+      numInput.addEventListener('input', function () {
+        var raw = String(numInput.value || '').trim();
+        var val = Number(raw);
+        if (raw && Number.isFinite(val)) {
+          var clamped = Math.max(cfg.min, Math.min(cfg.max, val));
+          slider.value = String(clamped);
+          setSliderPct(slider, clamped, cfg.min, cfg.max);
+        }
+        if (cfg.inputId === 'inputPh') {
+          updatePhScale(raw);
+        }
+      });
+    });
+
+    if (inputPh) {
+      updatePhScale(inputPh.value);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     10. History Client-Side Category Filter & Live Keyword Search
+     ------------------------------------------------------------------------ */
+  function initHistoryFilter() {
+    var searchInput = document.getElementById('historySearchInput');
+    var clearBtn = document.getElementById('historySearchClear');
+    var resetBtn = document.getElementById('historyResetBtn');
+    var summary = document.getElementById('historyMatchSummary');
+    var globalEmpty = document.getElementById('historyGlobalEmpty');
+    var diseaseSection = document.getElementById('historyDiseaseSection');
+    var fertSection = document.getElementById('historyFertSection');
+    var diseaseCount = document.getElementById('historyDiseaseCount');
+    var fertCount = document.getElementById('historyFertCount');
+    var diseaseNoMatch = document.getElementById('historyDiseaseNoMatch');
+    var fertNoMatch = document.getElementById('historyFertNoMatch');
+    var filterBtns = document.querySelectorAll('[data-history-filter]');
+
+    if (!searchInput && !filterBtns.length) return;
+
+    var activeCategory = 'all';
+
+    function formatRecordCount(count) {
+      return count + (count === 1 ? ' record' : ' records');
+    }
+
+    function filterTable(sectionEl, rowType, query, noMatchEl, countEl) {
+      if (!sectionEl) return 0;
+      var rows = sectionEl.querySelectorAll('[data-history-row="' + rowType + '"]');
+      var matched = 0;
+
+      rows.forEach(function (row) {
+        var hay = (row.getAttribute('data-search') || row.textContent || '').toLowerCase();
+        var hit = !query || hay.indexOf(query) !== -1;
+        row.classList.toggle('d-none', !hit);
+        if (hit) matched += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = formatRecordCount(matched);
+      }
+      if (noMatchEl) {
+        noMatchEl.classList.toggle('d-none', !(query && rows.length > 0 && matched === 0));
+      }
+      return matched;
+    }
+
+    function applyFilters() {
+      var query = searchInput ? String(searchInput.value || '').trim().toLowerCase() : '';
+      if (clearBtn) {
+        clearBtn.classList.toggle('d-none', !query);
+      }
+
+      var showDisease = activeCategory === 'all' || activeCategory === 'disease';
+      var showFert = activeCategory === 'all' || activeCategory === 'fertilizer';
+
+      if (diseaseSection) diseaseSection.classList.toggle('d-none', !showDisease);
+      if (fertSection) fertSection.classList.toggle('d-none', !showFert);
+
+      var dMatched = filterTable(diseaseSection, 'disease', query, diseaseNoMatch, diseaseCount);
+      var fMatched = filterTable(fertSection, 'fertilizer', query, fertNoMatch, fertCount);
+
+      var visibleTotal = (showDisease ? dMatched : 0) + (showFert ? fMatched : 0);
+      if (summary) {
+        summary.textContent = 'Showing ' + formatRecordCount(visibleTotal);
+      }
+
+      if (globalEmpty) {
+        var hasAnyRowsInScope =
+          (showDisease && diseaseSection && diseaseSection.querySelectorAll('[data-history-row="disease"]').length > 0) ||
+          (showFert && fertSection && fertSection.querySelectorAll('[data-history-row="fertilizer"]').length > 0);
+        globalEmpty.classList.toggle('d-none', !(query && hasAnyRowsInScope && visibleTotal === 0));
+      }
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCategory = btn.getAttribute('data-history-filter') || 'all';
+        filterBtns.forEach(function (other) {
+          var isActive = other === btn;
+          other.classList.toggle('is-active', isActive);
+          other.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          applyFilters();
+        }
+      });
+    }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+    }
+
+    if (resetBtn && searchInput) {
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        activeCategory = 'all';
+        filterBtns.forEach(function (other) {
+          var isAll = other.getAttribute('data-history-filter') === 'all';
+          other.classList.toggle('is-active', isAll);
+          other.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initNavigation();
     initChatbot();
     initAnimatedCounters();
+    initRevealAnimations();
+    initAnimatedBars();
     initLeafUpload();
     initLiveScanner();
     initFertilizerForm();
+    initFertilizerInteractiveControls();
+    initHistoryFilter();
   });
 })();

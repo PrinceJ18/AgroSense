@@ -1392,3 +1392,1833 @@ h4,
 [data-theme="dark"] .chat-panel-header .text-white {
   color: #f3f6fa !important;
 }
+
+/* ==========================================================================
+   Motion Foundation & Elevated Surface Utilities
+   ========================================================================== */
+
+/* Progressive-enhancement reveals (never hidden without JS ready class) */
+html.agro-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.agro-reveal-ready [data-reveal="fade"] {
+  transform: none;
+}
+
+html.agro-reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+html.agro-reveal-ready [data-reveal-delay="1"] {
+  transition-delay: 60ms;
+}
+
+html.agro-reveal-ready [data-reveal-delay="2"] {
+  transition-delay: 120ms;
+}
+
+html.agro-reveal-ready [data-reveal-delay="3"] {
+  transition-delay: 180ms;
+}
+
+html.agro-reveal-ready [data-reveal-delay="4"] {
+  transition-delay: 240ms;
+}
+
+html.agro-reveal-ready [data-reveal-delay="5"] {
+  transition-delay: 300ms;
+}
+
+/* Flagship editorial hero banner */
+.agro-hero-banner {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-sage);
+  background: linear-gradient(135deg, #ffffff 0%, #f4fbf6 60%, #ecfdf3 100%);
+  box-shadow: 0 12px 32px -16px rgba(20, 83, 45, 0.14);
+  transition: background 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+[data-theme="dark"] .agro-hero-banner {
+  border-color: rgba(0, 176, 147, 0.28);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(0, 176, 147, 0.14), transparent 48%),
+    linear-gradient(135deg, #111827 0%, #0f172a 100%);
+  box-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.72);
+}
+
+/* Interactive card hover lift */
+.agro-card-interactive {
+  transition:
+    transform 220ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out,
+    background-color 180ms ease-out;
+}
+
+.agro-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 10px 26px -14px rgba(21, 128, 61, 0.22);
+}
+
+[data-theme="dark"] .agro-card-interactive:hover {
+  border-color: rgba(0, 176, 147, 0.55);
+  box-shadow: 0 14px 30px -16px rgba(0, 176, 147, 0.24);
+}
+
+/* Rounded-square icon containers */
+.agro-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  color: var(--brand-primary);
+}
+
+.agro-icon-badge-lg {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+/* Calm live status pill */
+.agro-pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  color: var(--brand-forest);
+}
+
+.agro-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  animation: agroSoftPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes agroSoftPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Animated ratio & confidence progress bars */
+.agro-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-chip);
+  overflow: hidden;
+}
+
+.agro-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .agro-progress-fill {
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+}
+
+.agro-progress-fill.is-warn {
+  background: var(--bar-warn-bg);
+}
+
+/* Centered empty-state visual container */
+.agro-empty-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-sage);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.agro-reveal-ready [data-reveal],
+  html.agro-reveal-ready [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .agro-pulse-dot {
+    animation: none;
+  }
+
+  .agro-card-interactive,
+  .agro-card-interactive:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .agro-progress-fill {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Flagship Hero Preview & Capability Utilities
+   ========================================================================== */
+
+.agro-hero-pad {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-hero-pad {
+    padding: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .agro-hero-pad {
+    padding: 2.75rem 3rem;
+  }
+}
+
+.agro-hero-title {
+  font-size: clamp(2rem, 4.1vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.agro-hero-subtitle {
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  max-width: 37rem;
+}
+
+.agro-hero-actions .btn-agro-primary,
+.agro-hero-actions .btn-agro-ink,
+.agro-hero-actions .btn-agro-outline {
+  white-space: nowrap;
+}
+
+/* Hero capability trust strip */
+.agro-hero-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-sage);
+}
+
+.agro-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.agro-trust-item + .agro-trust-item {
+  border-left: 1px solid var(--border-sage);
+  padding-left: 0.75rem;
+}
+
+.agro-trust-icon {
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.agro-trust-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.agro-trust-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Hero visual product preview card */
+.agro-hero-preview {
+  background: var(--bg-card);
+  border: 1px solid var(--border-sage);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 30px -16px rgba(20, 83, 45, 0.16);
+}
+
+[data-theme="dark"] .agro-hero-preview {
+  background: rgba(19, 26, 38, 0.94);
+  border-color: rgba(0, 176, 147, 0.3);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(187, 255, 246, 0.08);
+}
+
+.agro-hero-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.agro-hero-preview-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .agro-hero-preview-logo {
+  filter: brightness(1.18) saturate(1.08);
+}
+
+.agro-preview-title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.agro-preview-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.agro-hero-ready-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--status-approved-bg);
+  color: var(--status-approved-text);
+  border: 1px solid var(--status-approved-border);
+}
+
+.agro-hero-preview-row {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.agro-preview-row-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.agro-preview-row-sub {
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+}
+
+.agro-preview-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Miniature 3-zone pH spectrum strip */
+.agro-mini-ph-wrap {
+  margin-top: 0.45rem;
+}
+
+.agro-mini-ph-bar {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  overflow: visible;
+  gap: 2px;
+}
+
+.agro-mini-ph-seg {
+  height: 100%;
+  display: block;
+}
+
+.agro-mini-ph-acid {
+  width: 33.3%;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  background: #d97706;
+}
+
+.agro-mini-ph-optimal {
+  width: 41.7%;
+  background: var(--brand-primary);
+}
+
+.agro-mini-ph-alkaline {
+  width: 25%;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: #d97706;
+}
+
+[data-theme="dark"] .agro-mini-ph-acid,
+[data-theme="dark"] .agro-mini-ph-alkaline {
+  background: #f59e0b;
+}
+
+[data-theme="dark"] .agro-mini-ph-optimal {
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+}
+
+.agro-mini-ph-marker {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-card);
+  border: 3px solid var(--brand-forest);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .agro-mini-ph-marker {
+  border-color: var(--brand-glow);
+  box-shadow: 0 0 10px rgba(1, 200, 241, 0.55);
+}
+
+.agro-mini-ph-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.45rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.agro-mini-ph-optimal-text {
+  color: var(--brand-forest);
+  font-weight: 600;
+}
+
+/* Miniature 3-step workflow footer */
+.agro-mini-workflow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.5rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-sage);
+}
+
+.agro-mini-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.agro-mini-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border-sage);
+  color: var(--brand-primary);
+}
+
+.agro-mini-step-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.agro-mini-arrow {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Semantic card helpers */
+.agro-text-primary {
+  color: var(--text-primary);
+}
+
+.agro-text-secondary {
+  color: var(--text-secondary);
+}
+
+.agro-card-foot {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.agro-inline-link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--brand-primary);
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.agro-inline-link:hover {
+  color: var(--brand-hover);
+}
+
+.agro-inline-link-muted {
+  color: var(--text-secondary);
+}
+
+.agro-inline-link-muted:hover {
+  color: var(--brand-primary);
+}
+
+/* Responsive hero stacking for narrow viewports (375px safe) */
+@media (max-width: 767.98px) {
+  .agro-hero-pad {
+    padding: 1.25rem;
+  }
+
+  .agro-hero-trust-strip {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .agro-trust-item + .agro-trust-item {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border-sage);
+    padding-top: 0.65rem;
+  }
+
+  .agro-mini-workflow {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.45rem 0.65rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .agro-mini-arrow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Dashboard KPI, Split Bar & Quick-Action Utilities
+   ========================================================================== */
+
+.agro-dash-banner {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-dash-banner {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.agro-dash-title {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+}
+
+.agro-dash-kpi {
+  padding: 1.5rem;
+}
+
+.agro-text-muted {
+  color: var(--text-muted);
+}
+
+.agro-dash-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.agro-card-foot-sage {
+  border-top: 1px solid var(--border-sage);
+}
+
+.agro-progress-soil {
+  background: var(--brand-earth);
+}
+
+[data-theme="dark"] .agro-progress-soil {
+  background: var(--brand-accent);
+}
+
+/* Combined dual-segment ratio bar */
+.agro-split-track {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-chip);
+  overflow: hidden;
+  gap: 2px;
+}
+
+.agro-split-seg {
+  display: block;
+  height: 100%;
+  width: 0;
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.agro-split-leaf {
+  background: var(--brand-primary);
+}
+
+.agro-split-soil {
+  background: var(--brand-earth);
+}
+
+[data-theme="dark"] .agro-split-soil {
+  background: var(--brand-accent);
+}
+
+.agro-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+}
+
+.agro-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.agro-legend-leaf {
+  background: var(--brand-primary);
+}
+
+.agro-legend-soil {
+  background: var(--brand-earth);
+}
+
+[data-theme="dark"] .agro-legend-soil {
+  background: var(--brand-accent);
+}
+
+/* Chart count badge & image framing */
+.agro-dash-count-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  background: var(--bg-chip);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.agro-chart-img {
+  border-radius: 4px;
+  display: block;
+}
+
+/* Quick workflow tiles */
+.agro-quick-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.agro-quick-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.agro-quick-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.agro-quick-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  transition: transform 180ms ease-out;
+}
+
+.agro-quick-tile:hover .agro-quick-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agro-split-seg,
+  .agro-quick-arrow {
+    transition: none;
+  }
+
+  .agro-quick-tile:hover .agro-quick-arrow {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Fertilizer Advisor: Synchronized Sliders & 5-Zone Soil pH Scale
+   ========================================================================== */
+
+.agro-fert-header {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-fert-header {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.agro-fert-title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+}
+
+.agro-fert-subtitle {
+  max-width: 44rem;
+}
+
+.agro-field-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.agro-range-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.agro-border-sage {
+  border-color: var(--border-sage);
+}
+
+.agro-metric-control {
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-panel-subtle);
+  transition: border-color 160ms ease-out;
+}
+
+.agro-metric-control:focus-within {
+  border-color: var(--brand-primary);
+}
+
+.agro-slider-bounds {
+  margin-top: 0.3rem;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+/* Custom Accessible Range Sliders */
+.agro-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--brand-primary) 0%,
+    var(--brand-primary) var(--range-pct, 50%),
+    var(--bg-chip) var(--range-pct, 50%),
+    var(--bg-chip) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .agro-range-slider {
+  background: linear-gradient(
+    to right,
+    var(--brand-primary) 0%,
+    var(--brand-accent) var(--range-pct, 50%),
+    #1f2937 var(--range-pct, 50%),
+    #1f2937 100%
+  );
+}
+
+.agro-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2.5px solid var(--brand-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 140ms ease-out, border-color 140ms ease-out;
+}
+
+.agro-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.agro-range-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2.5px solid var(--brand-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 140ms ease-out, border-color 140ms ease-out;
+}
+
+[data-theme="dark"] .agro-range-slider::-webkit-slider-thumb,
+[data-theme="dark"] .agro-range-slider::-moz-range-thumb {
+  background: #0f172a;
+  border-color: var(--brand-glow);
+  box-shadow: 0 0 8px rgba(1, 200, 241, 0.45);
+}
+
+.agro-range-slider:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Sticky pH Monitor Card */
+@media (min-width: 992px) {
+  .agro-ph-sticky {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.agro-ph-monitor {
+  border-color: var(--border-sage);
+}
+
+[data-theme="dark"] .agro-ph-monitor {
+  background: rgba(19, 26, 38, 0.94);
+  border-color: rgba(0, 176, 147, 0.3);
+}
+
+.agro-ph-readout {
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+/* Zone Status Badges */
+.agro-ph-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  padding: 0.24rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.agro-ph-badge-optimal {
+  background: var(--status-approved-bg);
+  color: var(--status-approved-text);
+  border-color: var(--status-approved-border);
+}
+
+.agro-ph-badge-advisory {
+  background: var(--status-advisory-bg);
+  color: var(--status-advisory-text);
+  border-color: var(--status-advisory-border);
+}
+
+.agro-ph-badge-danger {
+  background: var(--status-rejected-bg);
+  color: var(--status-rejected-text);
+  border-color: var(--status-rejected-border);
+}
+
+.agro-ph-badge-neutral {
+  background: var(--bg-chip);
+  color: var(--text-secondary);
+  border-color: var(--badge-kb-border);
+}
+
+/* 5-Segment Linear pH Track (3.0 -> 10.5 = 7.5 units) */
+.agro-ph-scale-wrap {
+  padding-top: 0.35rem;
+}
+
+.agro-ph-track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  overflow: visible;
+}
+
+.agro-ph-seg {
+  display: block;
+  height: 100%;
+}
+
+.agro-ph-seg-danger-low {
+  width: 6.67%;
+  background: #fca5a5;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  border-right: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.agro-ph-seg-acidic {
+  width: 26.67%;
+  background: #fcd34d;
+  border-right: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.agro-ph-seg-optimal {
+  width: 33.33%;
+  background: linear-gradient(90deg, #22c55e, #15803d);
+  border-right: 1px solid rgba(20, 83, 45, 0.3);
+}
+
+.agro-ph-seg-alkaline {
+  width: 20%;
+  background: #fcd34d;
+  border-right: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.agro-ph-seg-danger-high {
+  width: 13.33%;
+  background: #fca5a5;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+
+[data-theme="dark"] .agro-ph-seg-danger-low,
+[data-theme="dark"] .agro-ph-seg-danger-high {
+  background: rgba(244, 63, 94, 0.72);
+  border-right-color: rgba(13, 14, 18, 0.55);
+}
+
+[data-theme="dark"] .agro-ph-seg-acidic,
+[data-theme="dark"] .agro-ph-seg-alkaline {
+  background: rgba(245, 158, 11, 0.65);
+  border-right-color: rgba(13, 14, 18, 0.55);
+}
+
+[data-theme="dark"] .agro-ph-seg-optimal {
+  background: linear-gradient(90deg, #00b093, #01c8f1);
+  border-right-color: rgba(13, 14, 18, 0.55);
+}
+
+/* Sliding Pointer Needle */
+.agro-ph-needle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: #14532d;
+  box-shadow: 0 0 0 2px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+  transition: left 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+  pointer-events: none;
+}
+
+.agro-ph-needle::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #14532d;
+  border: 2px solid #ffffff;
+  transform: translateX(-50%);
+}
+
+[data-theme="dark"] .agro-ph-needle {
+  background: #bbfff6;
+  box-shadow: 0 0 10px rgba(187, 255, 246, 0.8), 0 0 0 2px #0d0e12;
+}
+
+[data-theme="dark"] .agro-ph-needle::after {
+  background: #bbfff6;
+  border-color: #0d0e12;
+}
+
+.agro-ph-needle.is-muted {
+  opacity: 0.32;
+}
+
+/* Pixel-aligned Tick Labels */
+.agro-ph-ticks {
+  position: relative;
+  height: 18px;
+  margin-top: 0.5rem;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.agro-ph-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.agro-tick-35 {
+  left: 6.67%;
+}
+
+.agro-tick-55 {
+  left: 33.33%;
+}
+
+.agro-tick-80 {
+  left: 66.67%;
+}
+
+.agro-tick-95 {
+  left: 86.67%;
+}
+
+/* 3-Item Zone Key */
+.agro-ph-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.agro-ph-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.agro-ph-key-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.agro-dot-advisory {
+  background: #d97706;
+}
+
+.agro-dot-optimal {
+  background: var(--brand-primary);
+}
+
+[data-theme="dark"] .agro-dot-advisory {
+  background: #f59e0b;
+}
+
+@media (max-width: 767.98px) {
+  .agro-fert-header {
+    padding: 1.25rem;
+  }
+
+  .agro-ph-readout {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agro-ph-needle,
+  .agro-range-slider::-webkit-slider-thumb,
+  .agro-range-slider::-moz-range-thumb {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Leaf Disease Scanner Visual Polish
+   ========================================================================== */
+
+.agro-scan-header {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-scan-header {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.agro-scan-title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+}
+
+.agro-scan-subtitle {
+  max-width: 44rem;
+}
+
+.agro-scan-tabs {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+  gap: 0.25rem;
+}
+
+.agro-scan-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.agro-tab-icon {
+  flex-shrink: 0;
+}
+
+/* Elevated drop zone */
+.agro-dropzone {
+  transition: border-color 180ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.agro-dropzone:hover,
+.agro-dropzone.is-dragover {
+  border-color: var(--brand-primary);
+  background-color: var(--bg-sage);
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.08);
+}
+
+[data-theme="dark"] .agro-dropzone:hover,
+[data-theme="dark"] .agro-dropzone.is-dragover {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 4px rgba(1, 200, 241, 0.12);
+}
+
+.agro-dropzone-title {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.agro-dropzone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.agro-helper-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.675rem;
+  font-weight: 500;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+}
+
+.agro-preview-thumb {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-sage);
+  flex-shrink: 0;
+}
+
+.agro-preview-filename {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+/* Optical camera standby state & HUD tokens */
+.agro-camera-video {
+  object-fit: cover;
+}
+
+.agro-camera-standby {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem 1.25rem 4.25rem;
+  text-align: center;
+  color: #e5e7eb;
+  background: radial-gradient(circle at center, rgba(20, 83, 45, 0.2), rgba(13, 14, 18, 0.72) 70%);
+  transition: opacity 220ms ease-out, visibility 220ms ease-out;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .agro-camera-standby {
+  background: radial-gradient(circle at center, rgba(0, 176, 147, 0.16), rgba(3, 7, 18, 0.82) 70%);
+}
+
+.lens-viewfinder.is-active .agro-camera-standby {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.agro-camera-standby-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #86efac;
+}
+
+[data-theme="dark"] .agro-camera-standby-icon {
+  color: #bbfff6;
+  border-color: rgba(1, 200, 241, 0.35);
+  background: rgba(0, 176, 147, 0.14);
+}
+
+.agro-camera-standby-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(17, 24, 39, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f3f4f6;
+}
+
+.agro-standby-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+[data-theme="dark"] .agro-standby-dot {
+  background: #01c8f1;
+}
+
+.agro-camera-standby-copy {
+  max-width: 16rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #d1d5db;
+}
+
+.agro-hud-class {
+  font-size: 0.68rem;
+}
+
+.agro-hud-conf {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #86efac;
+}
+
+[data-theme="dark"] .agro-hud-conf {
+  color: #bbfff6;
+}
+
+.agro-hud-meta {
+  font-size: 0.75rem;
+  color: #d1d5db;
+}
+
+.agro-camera-actions .btn-agro-primary,
+.agro-camera-actions .btn-agro-ink,
+.agro-camera-actions .btn-agro-danger {
+  white-space: nowrap;
+}
+
+/* Right-hand supported leaf groups */
+.agro-crop-group-card {
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.agro-crop-group-title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.55rem;
+}
+
+.agro-crop-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.agro-tip-check {
+  color: var(--brand-primary);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 767.98px) {
+  .agro-scan-header {
+    padding: 1.25rem;
+  }
+
+  .agro-scan-tab-btn {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .agro-preview-thumb {
+    width: 132px;
+    height: 132px;
+  }
+
+  .agro-camera-actions .btn-agro-ink {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agro-dropzone,
+  .agro-camera-standby {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Screening & Advisory Report Polish
+   ========================================================================== */
+
+.agro-report-header {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-report-header {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.agro-report-title {
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.agro-report-alert {
+  display: block;
+}
+
+.agro-alert-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.agro-brand-text {
+  color: var(--brand-primary);
+}
+
+.agro-card-foot-bottom {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.agro-report-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* Specimen image frame */
+.agro-specimen-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-sage);
+  background: var(--bg-subtle);
+}
+
+.agro-specimen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Confidence box */
+.agro-confidence-box {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.agro-confidence-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.agro-progress-lg {
+  height: 10px;
+}
+
+/* Soil Input Summary responsive grid */
+.agro-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (min-width: 576px) {
+  .agro-metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .agro-metric-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.agro-metric-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.agro-metric-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.agro-metric-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agro-advisory-list {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .agro-report-header {
+    padding: 1.25rem;
+  }
+
+  .agro-confidence-value {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==========================================================================
+   History Toolbar, Filter Pills & Table Polish
+   ========================================================================== */
+
+.agro-history-header {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-history-header {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.agro-history-title {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+}
+
+.agro-history-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+}
+
+@media (min-width: 992px) {
+  .agro-history-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+  }
+}
+
+.agro-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.agro-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.38rem 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+
+.agro-filter-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.agro-filter-pill.is-active {
+  background: var(--bg-sage);
+  border-color: var(--brand-primary);
+  color: var(--brand-forest);
+}
+
+[data-theme="dark"] .agro-filter-pill.is-active {
+  background: rgba(0, 176, 147, 0.16);
+  border-color: var(--brand-primary);
+  color: var(--brand-glow);
+}
+
+.agro-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.675rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+.agro-filter-pill.is-active .agro-filter-count {
+  border-color: var(--border-sage);
+  color: var(--brand-primary);
+}
+
+[data-theme="dark"] .agro-filter-pill.is-active .agro-filter-count {
+  background: rgba(13, 14, 18, 0.55);
+  color: var(--brand-glow);
+}
+
+.agro-history-search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .agro-history-search-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .agro-history-search-wrap {
+    width: auto;
+    min-width: 390px;
+  }
+}
+
+.agro-search-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.agro-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.agro-search-input {
+  padding-left: 2.2rem;
+  padding-right: 2.1rem;
+  min-height: 38px;
+}
+
+.agro-search-clear {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-chip);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.agro-search-clear:hover {
+  color: var(--text-primary);
+}
+
+.agro-history-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.agro-table-flush {
+  border-top: none;
+  border-bottom: none;
+}
+
+.agro-mini-table-track {
+  display: inline-block;
+  width: 58px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-chip);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.agro-mini-table-track .agro-progress-fill {
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  .agro-history-header {
+    padding: 1.25rem;
+  }
+
+  .agro-filter-pill {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* ==========================================================================
+   About Page Visual Polish
+   ========================================================================== */
+
+.agro-about-banner {
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agro-about-banner {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.agro-about-banner-copy {
+  max-width: 44rem;
+}
+
+.agro-about-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.agro-about-subtitle {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.agro-about-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .agro-about-logo {
+  filter: brightness(1.18) saturate(1.08);
+}
+
+.agro-about-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .agro-about-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.agro-step-item {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.agro-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  color: var(--brand-primary);
+}
+
+.agro-step-kicker {
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.agro-about-notice {
+  padding: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .agro-about-banner,
+  .agro-about-notice {
+    padding: 1.25rem;
+  }
+}

@@ -4,21 +4,28 @@
 {% block content %}
 {% set selected_crop = request.form.get('crop', 'Wheat') %}
 {% set selected_soil = request.form.get('soil_type', 'Loamy') %}
-{% set trained_crops = ['Barley', 'Cotton', 'Ground Nuts', 'Maize', 'Millets', 'Oil seeds', 'Paddy', 'Pulses', 'Sugarcane', 'Tobacco', 'Wheat'] %}
-{% set trained_soils = ['Black', 'Clayey', 'Loamy', 'Red', 'Sandy'] %}
+{% set supported_crops = ['Barley', 'Cotton', 'Ground Nuts', 'Maize', 'Millets', 'Oil seeds', 'Paddy', 'Pulses', 'Sugarcane', 'Tobacco', 'Wheat'] %}
+{% set supported_soils = ['Black', 'Clayey', 'Loamy', 'Red', 'Sandy'] %}
+{% set sticky_ph = request.form.get('soil_ph', '') %}
 
 <div class="d-flex flex-column gap-4">
-    <div class="pb-4" style="border-bottom: 1px solid var(--border-hairline);">
-        <p class="eyebrow-mono mb-1">Soil Fertilizer Advisor</p>
-        <h1 class="h2 fw-semibold mb-1" style="letter-spacing: -0.025em;">Rule-Validated Fertilizer Advisor</h1>
-        <p class="small mb-0" style="color: var(--text-secondary);">
-            Enter laboratory soil N, P, K, and pH values across the 11 trained crops and 5 soil classifications.
+    <!-- Section 1: Clean Executive Header -->
+    <section class="agro-hero-banner agro-fert-header" data-reveal>
+        <div class="mb-2">
+            <span class="agro-pill-live">
+                <span class="agro-pulse-dot" aria-hidden="true"></span>
+                Soil Fertilizer Advisor
+            </span>
+        </div>
+        <h1 class="font-display agro-fert-title mb-2">Check Soil Nutrient Balance</h1>
+        <p class="small agro-text-secondary mb-0 agro-fert-subtitle">
+            Enter your crop, soil type, NPK levels, and soil pH to get tailored fertilizer guidance with automatic soil-safety checks.
         </p>
-    </div>
+    </section>
 
     <div class="row g-4 align-items-start">
-        <!-- Left: Guided Soil Assay Form -->
-        <div class="col-lg-7">
+        <!-- Left Column: Guided Soil Input Form -->
+        <div class="col-lg-7" data-reveal data-reveal-delay="1">
             <div class="agro-card p-4">
                 {% if error %}
                     <div class="agro-alert agro-alert-danger mb-3" role="alert">
@@ -28,147 +35,299 @@
 
                 <div id="fertClientError" class="agro-alert agro-alert-danger d-none mb-3" role="alert"></div>
 
-                <form id="fertilizerForm" action="{{ url_for('fertilizer.recommend_fertilizer') }}" method="POST" novalidate class="d-flex flex-column gap-3">
+                <form id="fertilizerForm" action="{{ url_for('fertilizer.recommend_fertilizer') }}" method="POST" novalidate class="d-flex flex-column gap-4">
+                    <!-- Crop & Soil Type -->
                     <div class="row g-3">
                         <div class="col-sm-6">
-                            <label for="cropSelect" class="form-label font-mono-data mb-1" style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary);">
-                                Crop Type (11 Trained)
-                            </label>
+                            <label for="cropSelect" class="form-label agro-field-label mb-1">Crop Type</label>
                             <select id="cropSelect" name="crop" class="form-select agro-input" required>
-                                {% for c in trained_crops %}
+                                {% for c in supported_crops %}
                                     <option value="{{ c }}" {% if selected_crop == c %}selected{% endif %}>{{ c }}</option>
                                 {% endfor %}
                             </select>
                         </div>
 
                         <div class="col-sm-6">
-                            <label for="soilSelect" class="form-label font-mono-data mb-1" style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary);">
-                                Soil Type (5 Trained)
-                            </label>
+                            <label for="soilSelect" class="form-label agro-field-label mb-1">Soil Type</label>
                             <select id="soilSelect" name="soil_type" class="form-select agro-input" required>
-                                {% for s in trained_soils %}
+                                {% for s in supported_soils %}
                                     <option value="{{ s }}" {% if selected_soil == s %}selected{% endif %}>{{ s }}</option>
                                 {% endfor %}
                             </select>
                         </div>
                     </div>
 
+                    <!-- Synchronized NPK & pH Controls -->
                     <div class="row g-3">
+                        <!-- Nitrogen -->
                         <div class="col-sm-6">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="inputN" class="form-label font-mono-data mb-0" style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary);">Nitrogen (N)</label>
-                                <span class="font-mono-data" style="font-size: 0.68rem; color: var(--text-muted);">0&ndash;140</span>
+                            <div class="agro-metric-control h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="inputN" class="form-label agro-field-label mb-0">Nitrogen (N)</label>
+                                    <span class="font-mono-data agro-range-meta">0&ndash;140 kg/ha</span>
+                                </div>
+                                <input
+                                    id="inputN"
+                                    type="number"
+                                    step="any"
+                                    name="n"
+                                    value="{{ request.form.get('n', '') }}"
+                                    class="form-control agro-input font-mono-data"
+                                    placeholder="0 - 140"
+                                    required
+                                >
+                                <input
+                                    id="sliderN"
+                                    type="range"
+                                    min="0"
+                                    max="140"
+                                    step="1"
+                                    value="{{ request.form.get('n', '70') or '70' }}"
+                                    class="agro-range-slider mt-3"
+                                    aria-label="Nitrogen slider"
+                                >
+                                <div class="d-flex justify-content-between font-mono-data agro-slider-bounds">
+                                    <span>0</span>
+                                    <span>70</span>
+                                    <span>140</span>
+                                </div>
                             </div>
-                            <input
-                                id="inputN"
-                                type="number"
-                                step="any"
-                                name="n"
-                                value="{{ request.form.get('n', '') }}"
-                                class="form-control agro-input font-mono-data"
-                                placeholder="0 - 140"
-                                required
-                            >
                         </div>
 
+                        <!-- Phosphorus -->
                         <div class="col-sm-6">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="inputP" class="form-label font-mono-data mb-0" style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary);">Phosphorus (P)</label>
-                                <span class="font-mono-data" style="font-size: 0.68rem; color: var(--text-muted);">0&ndash;145</span>
+                            <div class="agro-metric-control h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="inputP" class="form-label agro-field-label mb-0">Phosphorus (P)</label>
+                                    <span class="font-mono-data agro-range-meta">0&ndash;145 kg/ha</span>
+                                </div>
+                                <input
+                                    id="inputP"
+                                    type="number"
+                                    step="any"
+                                    name="p"
+                                    value="{{ request.form.get('p', '') }}"
+                                    class="form-control agro-input font-mono-data"
+                                    placeholder="0 - 145"
+                                    required
+                                >
+                                <input
+                                    id="sliderP"
+                                    type="range"
+                                    min="0"
+                                    max="145"
+                                    step="1"
+                                    value="{{ request.form.get('p', '45') or '45' }}"
+                                    class="agro-range-slider mt-3"
+                                    aria-label="Phosphorus slider"
+                                >
+                                <div class="d-flex justify-content-between font-mono-data agro-slider-bounds">
+                                    <span>0</span>
+                                    <span>72</span>
+                                    <span>145</span>
+                                </div>
                             </div>
-                            <input
-                                id="inputP"
-                                type="number"
-                                step="any"
-                                name="p"
-                                value="{{ request.form.get('p', '') }}"
-                                class="form-control agro-input font-mono-data"
-                                placeholder="0 - 145"
-                                required
-                            >
                         </div>
 
+                        <!-- Potassium -->
                         <div class="col-sm-6">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="inputK" class="form-label font-mono-data mb-0" style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary);">Potassium (K)</label>
-                                <span class="font-mono-data" style="font-size: 0.68rem; color: var(--text-muted);">0&ndash;205</span>
+                            <div class="agro-metric-control h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="inputK" class="form-label agro-field-label mb-0">Potassium (K)</label>
+                                    <span class="font-mono-data agro-range-meta">0&ndash;205 kg/ha</span>
+                                </div>
+                                <input
+                                    id="inputK"
+                                    type="number"
+                                    step="any"
+                                    name="k"
+                                    value="{{ request.form.get('k', '') }}"
+                                    class="form-control agro-input font-mono-data"
+                                    placeholder="0 - 205"
+                                    required
+                                >
+                                <input
+                                    id="sliderK"
+                                    type="range"
+                                    min="0"
+                                    max="205"
+                                    step="1"
+                                    value="{{ request.form.get('k', '50') or '50' }}"
+                                    class="agro-range-slider mt-3"
+                                    aria-label="Potassium slider"
+                                >
+                                <div class="d-flex justify-content-between font-mono-data agro-slider-bounds">
+                                    <span>0</span>
+                                    <span>102</span>
+                                    <span>205</span>
+                                </div>
                             </div>
-                            <input
-                                id="inputK"
-                                type="number"
-                                step="any"
-                                name="k"
-                                value="{{ request.form.get('k', '') }}"
-                                class="form-control agro-input font-mono-data"
-                                placeholder="0 - 205"
-                                required
-                            >
                         </div>
 
+                        <!-- Soil pH -->
                         <div class="col-sm-6">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="inputPh" class="form-label font-mono-data mb-0" style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary);">Soil pH</label>
-                                <span class="font-mono-data" style="font-size: 0.68rem; color: var(--text-muted);">3.5&ndash;9.5</span>
+                            <div class="agro-metric-control h-100">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <label for="inputPh" class="form-label agro-field-label mb-0">Soil pH</label>
+                                    <span id="phInlineStatus" class="font-mono-data agro-range-meta">3.5&ndash;9.5</span>
+                                </div>
+                                <input
+                                    id="inputPh"
+                                    type="number"
+                                    step="any"
+                                    name="soil_ph"
+                                    value="{{ sticky_ph }}"
+                                    class="form-control agro-input font-mono-data"
+                                    placeholder="3.5 - 9.5"
+                                    required
+                                >
+                                <input
+                                    id="sliderPh"
+                                    type="range"
+                                    min="3.5"
+                                    max="9.5"
+                                    step="0.1"
+                                    value="{{ sticky_ph or '6.5' }}"
+                                    class="agro-range-slider mt-3"
+                                    aria-label="Soil pH slider"
+                                >
+                                <div class="d-flex justify-content-between font-mono-data agro-slider-bounds">
+                                    <span>3.5</span>
+                                    <span>6.5</span>
+                                    <span>9.5</span>
+                                </div>
                             </div>
-                            <input
-                                id="inputPh"
-                                type="number"
-                                step="any"
-                                name="soil_ph"
-                                value="{{ request.form.get('soil_ph', '') }}"
-                                class="form-control agro-input font-mono-data"
-                                placeholder="3.5 - 9.5"
-                                required
-                            >
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-agro-primary w-100 py-2 mt-2">
+                    <button type="submit" class="btn-agro-primary w-100 py-2">
                         Generate Recommendation
                     </button>
                 </form>
             </div>
         </div>
 
-        <!-- Right: Soil Test Reference Guide -->
+        <!-- Right Column: Sticky Live Soil pH Scale & Guidance -->
         <aside class="col-lg-5">
-            <div class="agro-card-subtle p-4 d-flex flex-column gap-4" style="border-color: var(--border-sage);">
-                <div>
-                    <p class="eyebrow-mono mb-2">Advisory Status Guide</p>
-                    <div class="d-flex flex-column gap-2 small" style="color: var(--text-secondary);">
-                        <div class="d-flex align-items-center gap-2">
+            <div class="agro-ph-sticky d-flex flex-column gap-4">
+                <!-- Interactive 5-Zone Soil pH Scale -->
+                <section class="agro-card agro-ph-monitor p-4" data-reveal data-reveal-delay="1" aria-label="Soil pH Scale Monitor">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                        <div class="d-flex align-items-start gap-2 min-w-0">
+                            <span class="agro-icon-badge" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <h2 class="h6 fw-semibold mb-0">Soil pH Scale</h2>
+                                <p class="font-mono-data agro-range-meta mb-0">Live balance preview</p>
+                            </div>
+                        </div>
+                        <span id="phZoneBadge" class="agro-ph-badge agro-ph-badge-neutral">Enter pH</span>
+                    </div>
+
+                    <div class="d-flex align-items-baseline justify-content-between gap-2 mb-3">
+                        <span id="phLiveReadout" class="font-mono-data agro-ph-readout">
+                            {% if sticky_ph %}pH {{ sticky_ph }}{% else %}pH --{% endif %}
+                        </span>
+                        <span class="font-mono-data agro-range-meta">Scale 3.0&ndash;10.5</span>
+                    </div>
+
+                    <!-- 5-Segment Horizontal Track -->
+                    <div class="agro-ph-scale-wrap">
+                        <div class="agro-ph-track" aria-hidden="true">
+                            <span class="agro-ph-seg agro-ph-seg-danger-low"></span>
+                            <span class="agro-ph-seg agro-ph-seg-acidic"></span>
+                            <span class="agro-ph-seg agro-ph-seg-optimal"></span>
+                            <span class="agro-ph-seg agro-ph-seg-alkaline"></span>
+                            <span class="agro-ph-seg agro-ph-seg-danger-high"></span>
+                            <span id="phScaleNeedle" class="agro-ph-needle is-muted"></span>
+                        </div>
+
+                        <div class="agro-ph-ticks font-mono-data" aria-hidden="true">
+                            <span class="agro-ph-tick agro-tick-35">3.5</span>
+                            <span class="agro-ph-tick agro-tick-55">5.5</span>
+                            <span class="agro-ph-tick agro-tick-80">8.0</span>
+                            <span class="agro-ph-tick agro-tick-95">9.5</span>
+                        </div>
+                    </div>
+
+                    <!-- 3-Item Zone Key -->
+                    <div class="agro-ph-key mt-3">
+                        <span class="agro-ph-key-item">
+                            <span class="agro-ph-key-dot agro-dot-advisory" aria-hidden="true"></span>
+                            Acidic &lt; 5.5
+                        </span>
+                        <span class="agro-ph-key-item">
+                            <span class="agro-ph-key-dot agro-dot-optimal" aria-hidden="true"></span>
+                            Optimal 5.5&ndash;8.0
+                        </span>
+                        <span class="agro-ph-key-item">
+                            <span class="agro-ph-key-dot agro-dot-advisory" aria-hidden="true"></span>
+                            Alkaline &gt; 8.0
+                        </span>
+                    </div>
+
+                    <p id="phZoneHint" class="small agro-text-secondary mb-0 mt-3 pt-3 agro-card-foot">
+                        Move the slider or type a Soil pH value (3.5 &ndash; 9.5) to preview soil balance.
+                    </p>
+                </section>
+
+                <!-- Advisory Status Guide -->
+                <section class="agro-card-subtle p-4 agro-border-sage" data-reveal data-reveal-delay="2">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <h2 class="h6 fw-semibold mb-0">Advisory Status Guide</h2>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2 small agro-text-secondary">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
                             <span class="agro-badge agro-badge-approved">Approved</span>
                             <span>pH 5.5&ndash;8.0 &amp; compatible crop</span>
                         </div>
-                        <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
                             <span class="agro-badge agro-badge-advisory">Approved with Advisory</span>
-                            <span>Acidic/alkaline pH (&lt;5.5 or &gt;8.0) / crop note</span>
+                            <span>Acidic/alkaline pH (&lt;5.5 or &gt;8.0)</span>
                         </div>
-                        <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
                             <span class="agro-badge agro-badge-rejected">Outside Safe Range</span>
                             <span>Soil pH outside 3.5&ndash;9.5 limits</span>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <div class="pt-3" style="border-top: 1px solid var(--border-hairline);">
-                    <p class="font-mono-data mb-2" style="font-size: 0.6875rem; text-transform: uppercase; color: var(--text-muted);">
-                        Soil Test Tip
-                    </p>
-                    <p class="small mb-2" style="color: var(--text-secondary);">
+                <!-- Soil Test Tip -->
+                <section class="agro-card-subtle p-4 agro-border-sage" data-reveal data-reveal-delay="3">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                        </span>
+                        <h2 class="h6 fw-semibold mb-0">Soil Test Tip</h2>
+                    </div>
+
+                    <p class="small agro-text-secondary mb-2">
                         Use the Nitrogen (N), Phosphorus (P), Potassium (K), and Soil pH readings printed on your Soil Health Card or lab soil report.
                     </p>
-                    <div class="d-flex flex-column gap-1 font-mono-data" style="font-size: 0.72rem; color: var(--text-muted);">
-                        <span>&bull; Nitrogen (N): 0&ndash;140</span>
-                        <span>&bull; Phosphorus (P): 0&ndash;145</span>
-                        <span>&bull; Potassium (K): 0&ndash;205</span>
+                    <div class="d-flex flex-column gap-1 font-mono-data agro-range-meta mb-3">
+                        <span>&bull; Nitrogen (N): 0&ndash;140 kg/ha</span>
+                        <span>&bull; Phosphorus (P): 0&ndash;145 kg/ha</span>
+                        <span>&bull; Potassium (K): 0&ndash;205 kg/ha</span>
                         <span>&bull; Soil pH: 3.5&ndash;9.5</span>
                     </div>
-                </div>
-
-                <div class="pt-3 small" style="border-top: 1px solid var(--border-hairline); color: var(--text-secondary);">
-                    <strong style="color: var(--text-primary);">Lab Verification Note:</strong> Recommendations support—and never replace—certified Soil Health Card laboratory assays.
-                </div>
+                    <p class="small agro-text-secondary mb-0 pt-3 agro-card-foot">
+                        <strong class="agro-text-primary">Lab Verification Note:</strong> Recommendations support&mdash;and never replace&mdash;certified Soil Health Card laboratory assays.
+                    </p>
+                </section>
             </div>
         </aside>
     </div>

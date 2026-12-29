@@ -3,19 +3,25 @@
 
 {% block content %}
 <div class="d-flex flex-column gap-4">
-    <div class="pb-4" style="border-bottom: 1px solid var(--border-hairline);">
-        <p class="eyebrow-mono mb-1">Leaf Disease Screening</p>
-        <h1 class="h2 fw-semibold mb-1" style="letter-spacing: -0.025em;">Dual-Mode Leaf Disease Scanner</h1>
-        <p class="small mb-0" style="color: var(--text-secondary);">
-            Screen Tomato and Potato foliage via standard image upload or live WebRTC camera preview.
+    <!-- Section 1: Cohesive Executive Header -->
+    <section class="agro-hero-banner agro-scan-header" data-reveal>
+        <div class="mb-2">
+            <span class="agro-pill-live">
+                <span class="agro-pulse-dot" aria-hidden="true"></span>
+                Leaf Disease Screening
+            </span>
+        </div>
+        <h1 class="font-display agro-scan-title mb-2">Screen Crop Leaves for Blight</h1>
+        <p class="small agro-text-secondary mb-0 agro-scan-subtitle">
+            Upload a clear photo of a Tomato or Potato leaf, or scan live with your device camera for an instant screening check and preventive care guide.
         </p>
-    </div>
+    </section>
 
-    <!-- 2-Column Clinical Split Sheet -->
+    <!-- Section 2: 2-Column Scanner Workspace -->
     <div class="row g-4 align-items-start">
-        <div class="col-lg-8">
+        <div class="col-lg-8" data-reveal data-reveal-delay="1">
             <div class="agro-card overflow-hidden">
-                <!-- Server-side Error Banner (Critical fix) -->
+                <!-- Server-side Error Banner -->
                 {% if error %}
                     <div class="p-3 pb-0">
                         <div class="agro-alert agro-alert-danger" role="alert">
@@ -24,11 +30,11 @@
                     </div>
                 {% endif %}
 
-                <!-- Mode Tabs -->
-                <ul class="nav nav-tabs px-3 pt-2" id="screeningTabs" role="tablist" style="background: var(--bg-subtle); border-bottom: 1px solid var(--border-hairline);">
+                <!-- Mode Switcher Tabs -->
+                <ul class="nav nav-tabs px-3 pt-2 agro-scan-tabs" id="screeningTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button
-                            class="nav-link active fw-medium"
+                            class="nav-link active fw-medium agro-scan-tab-btn"
                             id="upload-tab"
                             data-bs-toggle="tab"
                             data-bs-target="#upload-pane"
@@ -36,12 +42,18 @@
                             role="tab"
                             aria-controls="upload-pane"
                             aria-selected="true"
-                            style="font-size: 0.84rem;"
-                        >Upload Leaf Image</button>
+                        >
+                            <svg class="agro-tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Upload Leaf Image</span>
+                        </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button
-                            class="nav-link fw-medium"
+                            class="nav-link fw-medium agro-scan-tab-btn"
                             id="camera-tab"
                             data-bs-toggle="tab"
                             data-bs-target="#camera-pane"
@@ -49,8 +61,13 @@
                             role="tab"
                             aria-controls="camera-pane"
                             aria-selected="false"
-                            style="font-size: 0.84rem;"
-                        >Live Camera Scanner</button>
+                        >
+                            <svg class="agro-tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            <span>Live Camera Scanner</span>
+                        </button>
                     </li>
                 </ul>
 
@@ -66,13 +83,27 @@
                             enctype="multipart/form-data"
                             class="d-flex flex-column gap-3"
                         >
-                            <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Select leaf photo to upload">
-                                <p class="font-display fw-semibold mb-1" style="font-size: 1.05rem;">
+                            <div class="drop-zone agro-dropzone" id="dropZone" role="button" tabindex="0" aria-label="Select leaf photo to upload">
+                                <div class="mb-3 d-flex justify-content-center">
+                                    <span class="agro-icon-badge agro-icon-badge-lg" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p class="font-display fw-semibold mb-1 agro-dropzone-title">
                                     Drag &amp; drop a leaf photo here, or click to browse
                                 </p>
-                                <p class="font-mono-data mb-3" style="font-size: 0.72rem; color: var(--text-muted);">
-                                    ACCEPTED FORMATS: .JPG, .JPEG, .PNG &middot; MAX 5 MB
+                                <p class="small agro-text-secondary mb-3">
+                                    Use a sharp, well-lit image showing one leaf against a plain background.
                                 </p>
+                                <div class="agro-dropzone-chips mb-3">
+                                    <span class="agro-helper-pill font-mono-data">JPG &middot; PNG</span>
+                                    <span class="agro-helper-pill font-mono-data">Up to 5 MB</span>
+                                    <span class="agro-helper-pill font-mono-data">Clear Daylight Photo</span>
+                                </div>
                                 <span class="btn-agro-outline">Choose Leaf Photo</span>
                                 <input
                                     type="file"
@@ -90,12 +121,12 @@
                                         id="imagePreview"
                                         src="#"
                                         alt="Selected leaf preview"
-                                        style="width: 150px; height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-sage);"
+                                        class="agro-preview-thumb"
                                     >
-                                    <div class="flex-grow-1 text-center text-sm-start">
+                                    <div class="flex-grow-1 text-center text-sm-start min-w-0">
                                         <p class="eyebrow-mono mb-1">Ready For Screening</p>
-                                        <p id="fileNameDisplay" class="fw-medium mb-1 text-break" style="font-size: 0.9rem;"></p>
-                                        <p id="fileSizeDisplay" class="font-mono-data small mb-3" style="color: var(--text-muted);"></p>
+                                        <p id="fileNameDisplay" class="fw-medium mb-1 text-break agro-preview-filename"></p>
+                                        <p id="fileSizeDisplay" class="font-mono-data small mb-3 agro-text-muted"></p>
                                         <button type="button" id="removeFileBtn" class="btn-agro-danger">Remove Photo</button>
                                     </div>
                                 </div>
@@ -112,8 +143,25 @@
                         <div id="cameraErrorBox" class="agro-alert agro-alert-warning d-none mb-3" role="alert"></div>
 
                         <div class="lens-viewfinder mb-3" id="lensViewfinder">
-                            <video id="cameraFeed" autoplay playsinline muted class="w-100 h-100" style="object-fit: cover;"></video>
+                            <video id="cameraFeed" autoplay playsinline muted class="w-100 h-100 agro-camera-video"></video>
                             <canvas id="cropCanvas" width="224" height="224" class="d-none"></canvas>
+
+                            <!-- Calm Standby Overlay (auto-hidden when camera is active) -->
+                            <div class="agro-camera-standby" aria-hidden="true">
+                                <span class="agro-camera-standby-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                        <circle cx="12" cy="13" r="4"></circle>
+                                    </svg>
+                                </span>
+                                <span class="agro-camera-standby-badge font-mono-data">
+                                    <span class="agro-standby-dot"></span>
+                                    Camera Standby
+                                </span>
+                                <p class="agro-camera-standby-copy mb-0">
+                                    Allow camera access and center one leaf inside the focus frame.
+                                </p>
+                            </div>
 
                             <div class="lens-reticle" aria-hidden="true">
                                 <div class="reticle-corner top-left"></div>
@@ -125,16 +173,16 @@
 
                             <div class="lens-hud">
                                 <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                    <span class="agro-badge agro-badge-approved" id="hudDiagnosisBadge">Camera Ready</span>
-                                    <span class="font-mono-data" id="hudConfidenceBadge" style="font-size: 0.75rem; color: #86efac;">--%</span>
+                                    <span class="agro-badge agro-badge-approved agro-hud-class" id="hudDiagnosisBadge">Camera Ready</span>
+                                    <span class="font-mono-data agro-hud-conf" id="hudConfidenceBadge">--%</span>
                                 </div>
-                                <p class="mb-0 text-truncate" id="hudSummaryText" style="font-size: 0.75rem; color: #d1d5db;">
+                                <p class="mb-0 text-truncate agro-hud-meta" id="hudSummaryText">
                                     Click Start Camera and center a single leaf.
                                 </p>
                             </div>
                         </div>
 
-                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <div class="d-flex flex-wrap justify-content-center gap-2 agro-camera-actions">
                             <button type="button" class="btn-agro-primary" id="startCamBtn">Start Camera</button>
                             <button type="button" class="btn-agro-ink" id="captureAndSaveBtn" disabled>Capture &amp; View Full Care Guide</button>
                             <button type="button" class="btn-agro-danger" id="stopCamBtn" disabled>Stop Camera</button>
@@ -144,36 +192,84 @@
             </div>
         </div>
 
-        <!-- Right: Specimen Capture Protocol -->
-        <aside class="col-lg-4">
-            <div class="agro-card-sage p-4 d-flex flex-column gap-4">
-                <div>
-                    <p class="eyebrow-mono mb-1">Specimen Protocol</p>
-                    <h2 class="h6 fw-semibold mb-2">Supported Classes (6)</h2>
-                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-1" style="color: var(--text-secondary);">
-                        <li>&bull; Tomato &mdash; Healthy</li>
-                        <li>&bull; Tomato &mdash; Early Blight</li>
-                        <li>&bull; Tomato &mdash; Late Blight</li>
-                        <li>&bull; Potato &mdash; Healthy</li>
-                        <li>&bull; Potato &mdash; Early Blight</li>
-                        <li>&bull; Potato &mdash; Late Blight</li>
-                    </ul>
+        <!-- Right Column: Reference Cards -->
+        <aside class="col-lg-4 d-flex flex-column gap-4">
+            <!-- Card 1: Supported Leaf Checks -->
+            <section class="agro-card p-4" data-reveal data-reveal-delay="1">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="agro-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="h6 fw-semibold mb-0">Supported Leaf Checks</h2>
+                        <p class="font-mono-data agro-range-meta mb-0">6 leaf health conditions</p>
+                    </div>
                 </div>
 
-                <div class="pt-3" style="border-top: 1px solid var(--border-sage);">
-                    <h3 class="h6 fw-semibold mb-2">Capture Quality Tips</h3>
-                    <ul class="small mb-0 ps-3 d-flex flex-column gap-1" style="color: var(--text-secondary);">
-                        <li>Center one leaf inside the 224&times;224 reticle.</li>
-                        <li>Use even daylight; avoid harsh glare or blur.</li>
-                        <li>Scores below <strong>60%</strong> trigger a low-confidence advisory.</li>
-                        <li>Live preview runs in memory with zero DB writes until Capture.</li>
-                    </ul>
+                <div class="d-flex flex-column gap-3">
+                    <div class="agro-crop-group-card">
+                        <div class="agro-crop-group-title">Tomato</div>
+                        <div class="agro-crop-chip-row">
+                            <span class="agro-badge agro-badge-approved">Healthy</span>
+                            <span class="agro-badge agro-badge-advisory">Early Blight</span>
+                            <span class="agro-badge agro-badge-rejected">Late Blight</span>
+                        </div>
+                    </div>
+
+                    <div class="agro-crop-group-card">
+                        <div class="agro-crop-group-title">Potato</div>
+                        <div class="agro-crop-chip-row">
+                            <span class="agro-badge agro-badge-approved">Healthy</span>
+                            <span class="agro-badge agro-badge-advisory">Early Blight</span>
+                            <span class="agro-badge agro-badge-rejected">Late Blight</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 2: Photo & Scanning Tips -->
+            <section class="agro-card-sage p-4" data-reveal data-reveal-delay="2">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="agro-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </span>
+                    <h2 class="h6 fw-semibold mb-0">Photo &amp; Scanning Tips</h2>
                 </div>
 
-                <div class="pt-3 small" style="border-top: 1px solid var(--border-sage); color: var(--text-secondary);">
-                    <strong style="color: var(--text-primary);">Non-Chemical Scope:</strong> Results display preventive care only and never prescribe chemical pesticide dosages.
-                </div>
-            </div>
+                <ul class="list-unstyled small mb-3 d-flex flex-column gap-2 agro-text-secondary">
+                    <li class="d-flex align-items-start gap-2">
+                        <span class="agro-tip-check" aria-hidden="true">&bull;</span>
+                        <span>Use even daylight without harsh glare, shadows, or motion blur.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <span class="agro-tip-check" aria-hidden="true">&bull;</span>
+                        <span>Center a single leaf so it clearly fills the frame.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <span class="agro-tip-check" aria-hidden="true">&bull;</span>
+                        <span>Choose a plain contrasting background for sharper reads.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <span class="agro-tip-check" aria-hidden="true">&bull;</span>
+                        <span>Scores below <strong>60%</strong> display a low-confidence advisory.</span>
+                    </li>
+                    <li class="d-flex align-items-start gap-2">
+                        <span class="agro-tip-check" aria-hidden="true">&bull;</span>
+                        <span>Live camera previews run privately in real time; a record is saved only when you capture and analyze.</span>
+                    </li>
+                </ul>
+
+                <p class="small mb-0 pt-3 agro-card-foot-sage agro-text-secondary">
+                    <strong class="agro-text-primary">Screening Notice:</strong> Results provide preliminary educational checks and non-chemical preventive care only. Consult your local Krishi Vigyan Kendra (KVK) for formal diagnosis.
+                </p>
+            </section>
         </aside>
     </div>
 </div>

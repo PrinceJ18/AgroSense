@@ -2,125 +2,259 @@
 {% block title %}AgroSense — Smart Crop Health &amp; Soil Advisory{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column gap-5">
-    <!-- Hero Section -->
-    <section class="row g-4 g-lg-5 align-items-start pb-5" style="border-bottom: 1px solid var(--border-hairline);">
-        <div class="col-lg-7">
-            <div class="d-flex align-items-center gap-3 mb-4">
-                <img
-                    src="{{ url_for('static', filename='images/logo.png') }}"
-                    alt="AgroSense"
-                    style="height: 40px; width: 40px; object-fit: contain;"
-                >
-                <p class="eyebrow-mono">Smart Crop &amp; Soil Platform</p>
+<div class="d-flex flex-column gap-4 gap-lg-5">
+    <!-- Section 1: Flagship Hero Banner -->
+    <section class="agro-hero-banner agro-hero-pad">
+        <div class="row g-4 g-lg-5 align-items-center">
+            <!-- Left Column -->
+            <div class="col-lg-7" data-reveal>
+                <div class="mb-3">
+                    <span class="agro-pill-live">
+                        <span class="agro-pulse-dot" aria-hidden="true"></span>
+                        Smart Crop &amp; Soil Platform
+                    </span>
+                </div>
+
+                <h1 class="font-display agro-hero-title mb-3">
+                    Protect your crops and balance soil health with confidence.
+                </h1>
+
+                <p class="agro-hero-subtitle mb-4">
+                    Check Tomato and Potato leaves from a photo or live camera, verify soil NPK and pH balance, and access verified Indian farmer schemes in one place.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 agro-hero-actions">
+                    <a href="{{ url_for('main.dashboard') }}" class="btn-agro-primary px-4 py-2">
+                        Open Dashboard
+                    </a>
+                    <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-ink px-4 py-2">
+                        Scan Leaf Now
+                    </a>
+                    <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline px-4 py-2">
+                        Soil Advisor
+                    </a>
+                </div>
+
+                <div class="agro-hero-trust-strip mt-4 pt-3">
+                    <div class="agro-trust-item">
+                        <span class="agro-trust-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="agro-trust-title">6 Leaf Health Checks</div>
+                            <div class="agro-trust-meta">Tomato &amp; Potato</div>
+                        </div>
+                    </div>
+
+                    <div class="agro-trust-item">
+                        <span class="agro-trust-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="agro-trust-title">11 Crops &middot; 5 Soil Types</div>
+                            <div class="agro-trust-meta">NPK &amp; pH Safety</div>
+                        </div>
+                    </div>
+
+                    <div class="agro-trust-item">
+                        <span class="agro-trust-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="agro-trust-title">Farmer Scheme Guide</div>
+                            <div class="agro-trust-meta">Verified Portals</div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <h1 class="font-display mb-3" style="font-size: clamp(2.15rem, 4.4vw, 3.4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; color: var(--text-primary);">
-                Check crop leaf health and balance your soil nutrients.
-            </h1>
+            <!-- Right Column: Visual Product Preview Card -->
+            <div class="col-lg-5" data-reveal data-reveal-delay="2">
+                <div class="agro-hero-preview">
+                    <!-- Preview Header -->
+                    <div class="agro-hero-preview-head">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <img
+                                src="{{ url_for('static', filename='images/logo.png') }}"
+                                alt="AgroSense"
+                                class="agro-hero-preview-logo"
+                            >
+                            <div class="min-w-0">
+                                <div class="agro-preview-title">AgroSense Field Suite</div>
+                                <div class="agro-preview-sub">Crop Screening &amp; Soil Safety</div>
+                            </div>
+                        </div>
+                        <span class="agro-hero-ready-pill">Ready</span>
+                    </div>
 
-            <p class="mb-4" style="font-size: 1.05rem; line-height: 1.6; color: var(--text-secondary); max-width: 38rem;">
-                Screen Tomato and Potato leaves using a photo or live camera, get crop-specific fertilizer guidance with soil-safety checks, and explore Indian government farmer schemes in one place.
-            </p>
+                    <!-- Preview Row 1: Leaf Screening Snapshot -->
+                    <div class="agro-hero-preview-row">
+                        <div class="d-flex align-items-start gap-3 mb-2">
+                            <span class="agro-icon-badge" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                                </svg>
+                            </span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="agro-preview-row-title">Leaf Disease Screening</div>
+                                <div class="agro-preview-row-sub">Photo Upload &middot; Live Camera Viewfinder</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="agro-preview-meta">Early &amp; Late Blight Checks</span>
+                            <span class="agro-preview-meta font-mono-data">Confidence Guide</span>
+                        </div>
+                        <div class="agro-progress-track" aria-hidden="true">
+                            <div class="agro-progress-fill" data-animate-width="92"></div>
+                        </div>
+                    </div>
 
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ url_for('main.dashboard') }}" class="btn-agro-primary px-4 py-2">
-                    Open Dashboard
-                </a>
-                <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-ink px-4 py-2">
-                    Scan Leaf Disease
-                </a>
-                <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline px-4 py-2">
-                    Fertilizer Advisor
-                </a>
+                    <!-- Preview Row 2: Soil pH Balance Snapshot -->
+                    <div class="agro-hero-preview-row">
+                        <div class="d-flex align-items-start gap-3 mb-2">
+                            <span class="agro-icon-badge" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                </svg>
+                            </span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="agro-preview-row-title">Soil pH &amp; Nutrient Balance</div>
+                                <div class="agro-preview-row-sub">NPK Thresholds &middot; Automatic Advisories</div>
+                            </div>
+                        </div>
+
+                        <div class="agro-mini-ph-wrap" aria-hidden="true">
+                            <div class="agro-mini-ph-bar">
+                                <span class="agro-mini-ph-seg agro-mini-ph-acid"></span>
+                                <span class="agro-mini-ph-seg agro-mini-ph-optimal"></span>
+                                <span class="agro-mini-ph-seg agro-mini-ph-alkaline"></span>
+                                <span class="agro-mini-ph-marker"></span>
+                            </div>
+                            <div class="agro-mini-ph-labels font-mono-data">
+                                <span>3.5</span>
+                                <span class="agro-mini-ph-optimal-text">Optimal 5.5&ndash;8.0</span>
+                                <span>9.5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Footer: 3-Step Workflow Strip -->
+                    <div class="agro-mini-workflow">
+                        <div class="agro-mini-step">
+                            <span class="agro-mini-step-num font-mono-data">1</span>
+                            <span class="agro-mini-step-label">Scan or Enter</span>
+                        </div>
+                        <span class="agro-mini-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="agro-mini-step">
+                            <span class="agro-mini-step-num font-mono-data">2</span>
+                            <span class="agro-mini-step-label">Instant Check</span>
+                        </div>
+                        <span class="agro-mini-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="agro-mini-step">
+                            <span class="agro-mini-step-num font-mono-data">3</span>
+                            <span class="agro-mini-step-label">Safe Guidance</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <!-- Core Capabilities Summary -->
-        <aside class="col-lg-5">
-            <div class="agro-card-sage overflow-hidden">
-                <div class="p-4" style="border-bottom: 1px solid var(--border-sage);">
-                    <h2 class="h6 mb-1 fw-semibold">Leaf Disease Screening</h2>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Upload a leaf photo or scan live with your camera to check Tomato and Potato leaves for Early Blight, Late Blight, or healthy foliage.
-                    </p>
-                </div>
-
-                <div class="p-4" style="border-bottom: 1px solid var(--border-sage);">
-                    <h2 class="h6 mb-1 fw-semibold">Soil Fertilizer Advisor</h2>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Enter your crop, soil type, NPK levels, and soil pH to receive tailored fertilizer recommendations with built-in soil-safety advisories.
-                    </p>
-                </div>
-
-                <div class="p-4">
-                    <h2 class="h6 mb-1 fw-semibold">AI Krishi Assistant</h2>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Ask questions about Indian government farmer schemes and safe, non-chemical crop care from any page.
-                    </p>
-                </div>
-            </div>
-        </aside>
     </section>
 
-    <!-- 3-Column Feature Index -->
+    <!-- Section 2: Core Capabilities Grid -->
     <section class="row g-4">
-        <div class="col-md-4">
-            <div class="agro-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div class="col-md-4" data-reveal data-reveal-delay="1">
+            <div class="agro-card agro-card-interactive p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
-                    <p class="eyebrow-mono mb-2" style="color: var(--text-muted);">Leaf Screening</p>
-                    <h3 class="h5 fw-semibold mb-2">Leaf Disease Screening</h3>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Upload a leaf photo or scan live with your camera to check Tomato and Potato leaves for Early Blight, Late Blight, or healthy foliage.
+                    <div class="mb-3">
+                        <span class="agro-icon-badge agro-icon-badge-lg" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                                <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                                <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                                <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                                <path d="M11 16a4 4 0 0 1-1-7.87C13.5 7 15 6.5 16 5c.6 1.2 1 2.5 1 4.5 0 3.5-2.7 6.5-6 6.5Z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 class="h5 fw-semibold mb-2">Leaf Disease Screening</h2>
+                    <p class="small mb-0 agro-text-secondary">
+                        Upload a leaf image or use your device camera to screen Tomato and Potato leaves for Early Blight, Late Blight, or healthy foliage with clear confidence guidance.
                     </p>
                 </div>
-                <div class="pt-3 mt-4" style="border-top: 1px solid var(--border-hairline);">
-                    <a href="{{ url_for('disease.detect_disease') }}" class="font-mono-data text-decoration-none fw-medium" style="font-size: 0.75rem; color: var(--brand-primary);">
-                        Launch Scanner &rarr;
+                <div class="pt-3 mt-4 agro-card-foot">
+                    <a href="{{ url_for('disease.detect_disease') }}" class="agro-inline-link font-mono-data">
+                        Start Leaf Scan &rarr;
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="agro-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div class="col-md-4" data-reveal data-reveal-delay="2">
+            <div class="agro-card agro-card-interactive p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
-                    <p class="eyebrow-mono mb-2" style="color: var(--text-muted);">Soil Advisory</p>
-                    <h3 class="h5 fw-semibold mb-2">Soil Fertilizer Advisor</h3>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Enter your crop, soil type, NPK levels, and soil pH to receive tailored fertilizer recommendations with built-in soil-safety advisories.
+                    <div class="mb-3">
+                        <span class="agro-icon-badge agro-icon-badge-lg" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                <path d="M9.5 14.5a3 3 0 0 0 3.5 2.5"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 class="h5 fw-semibold mb-2">Soil Fertilizer Advisor</h2>
+                    <p class="small mb-0 agro-text-secondary">
+                        Select your crop and soil type, enter N, P, K, and soil pH values, and receive tailored fertilizer suggestions paired with automatic soil-safety advisories.
                     </p>
                 </div>
-                <div class="pt-3 mt-4" style="border-top: 1px solid var(--border-hairline);">
-                    <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="font-mono-data text-decoration-none fw-medium" style="font-size: 0.75rem; color: var(--brand-primary);">
-                        Open Advisor &rarr;
+                <div class="pt-3 mt-4 agro-card-foot">
+                    <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="agro-inline-link font-mono-data">
+                        Open Soil Advisor &rarr;
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="agro-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div class="col-md-4" data-reveal data-reveal-delay="3">
+            <div class="agro-card agro-card-interactive p-4 h-100 d-flex flex-column justify-content-between">
                 <div>
-                    <p class="eyebrow-mono mb-2" style="color: var(--text-muted);">Analytics</p>
-                    <h3 class="h5 fw-semibold mb-2">Activity &amp; History</h3>
-                    <p class="small mb-0" style="color: var(--text-secondary);">
-                        Track past leaf screenings and fertilizer recommendations with clear visual summaries.
+                    <div class="mb-3">
+                        <span class="agro-icon-badge agro-icon-badge-lg" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 class="h5 fw-semibold mb-2">Analytics &amp; Saved History</h2>
+                    <p class="small mb-0 agro-text-secondary">
+                        Review total screening activity, compare leaf and fertilizer summaries at a glance, and revisit every past check in your chronological log.
                     </p>
                 </div>
-                <div class="pt-3 mt-4" style="border-top: 1px solid var(--border-hairline);">
-                    <a href="{{ url_for('main.dashboard') }}" class="font-mono-data text-decoration-none fw-medium" style="font-size: 0.75rem; color: var(--brand-primary);">
+                <div class="pt-3 mt-4 agro-card-foot d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <a href="{{ url_for('main.dashboard') }}" class="agro-inline-link font-mono-data">
                         View Dashboard &rarr;
                     </a>
+                    <a href="{{ url_for('main.history') }}" class="agro-inline-link agro-inline-link-muted font-mono-data">
+                        Saved History
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Responsible-Use Notice -->
-    <section class="agro-card-sage p-4">
-        <p class="small mb-0" style="color: var(--text-secondary);">
-            <strong style="color: var(--text-primary);">Important Notice:</strong> AgroSense provides preliminary educational crop screening and soil-nutrient guidance only. It does not replace certified laboratory soil assays, pathological diagnosis, or consultation with a local Krishi Vigyan Kendra (KVK). No chemical pesticide dosages or spray schedules are generated.
+    <!-- Section 3: Compact Responsible-Use Notice -->
+    <section class="agro-card-sage p-4" data-reveal>
+        <p class="small mb-0 agro-text-secondary">
+            <strong class="agro-text-primary">Important Notice:</strong> AgroSense supports preliminary crop screening and soil-balance guidance, never prescribes chemical pesticide dosages, and does not replace certified soil testing labs or local Krishi Vigyan Kendra (KVK) agronomists.
         </p>
     </section>
 </div>

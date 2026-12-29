@@ -5,8 +5,8 @@ AgroSense is a lightweight web application for preliminary crop leaf health scre
 ## Key Features
 
 - **Leaf Disease Screening:** Upload a JPG or PNG leaf photo (up to 5 MB) or use the live camera scanner to check Tomato and Potato leaves for Early Blight, Late Blight, or healthy foliage. Low-confidence results (below 60%) show a clear warning advising a clearer single-leaf photo.
-- **Soil Fertilizer Advisor:** Enter your crop, soil type (11 supported crops, 5 soil types), Nitrogen (N), Phosphorus (P), Potassium (K), and Soil pH to receive tailored fertilizer guidance with soil-safety advisories.
-- **Activity Dashboard & History:** View cumulative screening counts, summary charts, and chronological logs of past leaf checks and fertilizer evaluations.
+- **Soil Fertilizer Advisor:** Enter your crop, soil type (11 supported crops, 5 soil types), Nitrogen (N), Phosphorus (P), Potassium (K), and Soil pH using synchronized numeric inputs and range sliders—complete with an interactive 5-zone Soil pH Scale and automatic soil-safety advisories.
+- **Activity Dashboard & History:** View cumulative screening counts, summary charts, and saved leaf and fertilizer logs with instant category filtering (`All`, `Leaf Screenings`, `Soil Advisories`) and live keyword search.
 - **AI Krishi Assistant:** Access quick guidance on central government agricultural schemes and non-chemical crop care from the floating chat drawer on any page.
 - **Light & Dark Mode:** Switch seamlessly between Light and Dark themes from the top navigation bar; your preference is saved automatically.
 
