@@ -3861,3 +3861,260 @@ html.agro-reveal-ready [data-reveal-delay="5"] {
     stroke-width: 22;
   }
 }
+
+/* ==========================================================================
+   Executive Dashboard Banner Ribbon & 4-Card KPI Strip
+   ========================================================================== */
+
+.agro-dash-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  border-top: 1px solid var(--border-sage);
+}
+
+@media (min-width: 992px) {
+  .agro-dash-ribbon {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.agro-ribbon-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .agro-ribbon-item + .agro-ribbon-item {
+    border-left: 1px solid var(--border-sage);
+    padding-left: 1rem;
+  }
+}
+
+.agro-ribbon-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.agro-ribbon-val {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.agro-dash-kpi-v2 {
+  padding: 1.25rem 1.35rem;
+}
+
+.agro-kpi-value-sm {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 2.05rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.agro-kpi-denom {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.agro-kpi-tag {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.agro-kpi-tag-ok {
+  color: var(--status-approved-text);
+}
+
+.agro-kpi-tag-warn {
+  color: var(--status-advisory-text);
+}
+
+.agro-kpi-tag-danger {
+  color: var(--status-rejected-text);
+}
+
+.agro-kpi-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.agro-kpi-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.agro-mini-ok {
+  background: var(--status-approved-bg);
+  color: var(--status-approved-text);
+  border-color: var(--status-approved-border);
+}
+
+.agro-mini-warn {
+  background: var(--status-advisory-bg);
+  color: var(--status-advisory-text);
+  border-color: var(--status-advisory-border);
+}
+
+.agro-mini-danger {
+  background: var(--status-rejected-bg);
+  color: var(--status-rejected-text);
+  border-color: var(--status-rejected-border);
+}
+
+@media (max-width: 575.98px) {
+  .agro-dash-kpi-v2 {
+    padding: 1.15rem;
+  }
+
+  .agro-kpi-value-sm {
+    font-size: 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   Dashboard Chart Headers, Crop/Soil Mix & Recent Activity Feed
+   ========================================================================== */
+
+.agro-viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.agro-chart-mount {
+  width: 100%;
+  min-width: 0;
+}
+
+.agro-mix-heading {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.agro-recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.agro-recent-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.agro-recent-row:first-child {
+  padding-top: 0.25rem;
+}
+
+.agro-recent-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+@media (min-width: 576px) {
+  .agro-recent-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+  }
+}
+
+.agro-recent-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: none;
+}
+
+@media (min-width: 576px) {
+  .agro-recent-dot {
+    display: inline-block;
+  }
+}
+
+.agro-recent-dot.is-leaf {
+  background: var(--chart-leaf);
+}
+
+.agro-recent-dot.is-soil {
+  background: var(--chart-soil);
+}
+
+.agro-recent-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.agro-recent-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.agro-recent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.agro-recent-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 576px) {
+  .agro-recent-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
+}
+
+.agro-recent-metric {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}

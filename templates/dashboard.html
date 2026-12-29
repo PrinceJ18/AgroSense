@@ -7,9 +7,30 @@
 {% set total_checks = d_count + f_count %}
 {% set disease_pct = ((d_count * 100) / total_checks) | round(0) | int if total_checks > 0 else 0 %}
 {% set fert_pct = (100 - disease_pct) if total_checks > 0 else 0 %}
+{% set cd = chart_data if chart_data else {} %}
+{% set hi = cd.get('highlights', {}) %}
+{% set conf_stats = cd.get('confidence_stats', {}) %}
+{% set ph_stats = cd.get('soil_ph_stats', {}) %}
+{% set rule_list = cd.get('rule_statuses', []) %}
+{% set ns = namespace(approved=0, advisory=0, rejected=0) %}
+{% for r in rule_list %}
+  {% if r.get('key') == 'APPROVED' %}{% set ns.approved = r.get('count', 0) %}
+  {% elif r.get('key') == 'APPROVED_WITH_ADVISORY' %}{% set ns.advisory = r.get('count', 0) %}
+  {% elif r.get('key') == 'REJECTED' %}{% set ns.rejected = r.get('count', 0) %}
+  {% endif %}
+{% endfor %}
+{% set low_conf_count = conf_stats.get('low_confidence_count', 0) %}
+{% set avg_conf = conf_stats.get('avg', 0) or 0 %}
+{% set avg_ph = ph_stats.get('avg', 0) or 0 %}
+{% set approved_pct = ((ns.approved * 100) / f_count) | round(0) | int if f_count > 0 else 0 %}
+{% set trend_list = cd.get('activity_trend', []) %}
+{% set trend_days = trend_list | length %}
+{% set recent_list = cd.get('recent_activity', []) %}
+{% set crop_list = cd.get('crop_breakdown', []) %}
+{% set soil_list = cd.get('soil_breakdown', []) %}
 
 <div class="d-flex flex-column gap-4">
-    <!-- Section 1: Dashboard Overview Banner -->
+    <!-- Section 1: Executive Dashboard Overview Banner -->
     <section class="agro-hero-banner agro-dash-banner" data-reveal>
         <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
             <div>
@@ -21,7 +42,7 @@
                 </div>
                 <h1 class="font-display agro-dash-title mb-1">Dashboard</h1>
                 <p class="small agro-text-secondary mb-0">
-                    Track your leaf disease screenings, soil fertilizer evaluations, and overall activity balance.
+                    Real-time summary of leaf screenings, soil nutrient checks, and safety outcomes.
                 </p>
             </div>
             <div class="d-flex flex-wrap gap-2">
@@ -30,16 +51,36 @@
                 <a href="{{ url_for('main.history') }}" class="btn-agro-outline">View History</a>
             </div>
         </div>
+
+        <!-- Highlight Meta Ribbon -->
+        <div class="agro-dash-ribbon mt-3 pt-3">
+            <div class="agro-ribbon-item">
+                <span class="agro-ribbon-label font-mono-data">Top Leaf Finding</span>
+                <span class="agro-ribbon-val text-truncate">{{ hi.get('top_disease') or 'No scans yet' }}</span>
+            </div>
+            <div class="agro-ribbon-item">
+                <span class="agro-ribbon-label font-mono-data">Top Fertilizer</span>
+                <span class="agro-ribbon-val text-truncate">{{ hi.get('top_fertilizer') or 'No checks yet' }}</span>
+            </div>
+            <div class="agro-ribbon-item">
+                <span class="agro-ribbon-label font-mono-data">Most Checked Crop</span>
+                <span class="agro-ribbon-val text-truncate">{{ hi.get('top_crop') or '—' }}</span>
+            </div>
+            <div class="agro-ribbon-item">
+                <span class="agro-ribbon-label font-mono-data">Total Records</span>
+                <span class="agro-ribbon-val font-mono-data" data-animate-count="{{ total_checks }}">{{ total_checks }}</span>
+            </div>
+        </div>
     </section>
 
-    <!-- Section 2: KPI & Activity Balance Strip -->
-    <section class="row g-4">
-        <!-- Disease Scans Card -->
-        <div class="col-md-6 col-xl-4" data-reveal data-reveal-delay="1">
-            <article class="agro-card agro-card-interactive agro-dash-kpi h-100 d-flex flex-column justify-content-between">
+    <!-- Section 2: 4-Card Executive KPI Strip -->
+    <section class="row g-3 g-xl-4">
+        <!-- Card 1: Leaf Disease Scans -->
+        <div class="col-sm-6 col-xl-3" data-reveal data-reveal-delay="1">
+            <article class="agro-card agro-card-interactive agro-dash-kpi-v2 h-100 d-flex flex-column justify-content-between">
                 <div>
                     <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                        <span class="eyebrow-mono agro-text-muted">Total Disease Scans</span>
+                        <span class="eyebrow-mono agro-text-muted">Leaf Scans</span>
                         <span class="agro-icon-badge" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
@@ -47,14 +88,14 @@
                             </svg>
                         </span>
                     </div>
-                    <p class="agro-kpi-value mb-2" data-animate-count="{{ d_count }}">{{ d_count }}</p>
+                    <p class="agro-kpi-value-sm mb-1" data-animate-count="{{ d_count }}">{{ d_count }}</p>
                     <p class="small agro-text-secondary mb-0">
-                        Recorded Tomato &amp; Potato foliage screenings
+                        Tomato &amp; Potato checks
                     </p>
                 </div>
-                <div class="mt-4 pt-3 agro-card-foot">
+                <div class="mt-3 pt-3 agro-card-foot">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="agro-dash-meta">Share of activity</span>
+                        <span class="agro-dash-meta">Activity share</span>
                         <span class="agro-dash-meta font-mono-data">{{ disease_pct }}%</span>
                     </div>
                     <div class="agro-progress-track" aria-hidden="true">
@@ -64,26 +105,26 @@
             </article>
         </div>
 
-        <!-- Fertilizer Scans Card -->
-        <div class="col-md-6 col-xl-4" data-reveal data-reveal-delay="2">
-            <article class="agro-card agro-card-interactive agro-dash-kpi h-100 d-flex flex-column justify-content-between">
+        <!-- Card 2: Soil Fertilizer Checks -->
+        <div class="col-sm-6 col-xl-3" data-reveal data-reveal-delay="2">
+            <article class="agro-card agro-card-interactive agro-dash-kpi-v2 h-100 d-flex flex-column justify-content-between">
                 <div>
                     <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                        <span class="eyebrow-mono agro-text-muted">Total Fertilizer Scans</span>
+                        <span class="eyebrow-mono agro-text-muted">Soil Checks</span>
                         <span class="agro-icon-badge" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
                             </svg>
                         </span>
                     </div>
-                    <p class="agro-kpi-value mb-2" data-animate-count="{{ f_count }}">{{ f_count }}</p>
+                    <p class="agro-kpi-value-sm mb-1" data-animate-count="{{ f_count }}">{{ f_count }}</p>
                     <p class="small agro-text-secondary mb-0">
-                        Safety-checked soil NPK &amp; pH evaluations
+                        NPK &amp; pH evaluations
                     </p>
                 </div>
-                <div class="mt-4 pt-3 agro-card-foot">
+                <div class="mt-3 pt-3 agro-card-foot">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="agro-dash-meta">Share of activity</span>
+                        <span class="agro-dash-meta">Activity share</span>
                         <span class="agro-dash-meta font-mono-data">{{ fert_pct }}%</span>
                     </div>
                     <div class="agro-progress-track" aria-hidden="true">
@@ -93,56 +134,97 @@
             </article>
         </div>
 
-        <!-- Combined Activity Balance Card -->
-        <div class="col-xl-4" data-reveal data-reveal-delay="3">
-            <article class="agro-card-sage agro-card-interactive agro-dash-kpi h-100 d-flex flex-column justify-content-between">
+        <!-- Card 3: Avg Screening Confidence -->
+        <div class="col-sm-6 col-xl-3" data-reveal data-reveal-delay="3">
+            <article class="agro-card agro-card-interactive agro-dash-kpi-v2 h-100 d-flex flex-column justify-content-between">
                 <div>
                     <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                        <span class="eyebrow-mono">Combined Screenings</span>
+                        <span class="eyebrow-mono agro-text-muted">Avg Confidence</span>
                         <span class="agro-icon-badge" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="18" y1="20" x2="18" y2="10"></line>
-                                <line x1="12" y1="20" x2="12" y2="4"></line>
-                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
                             </svg>
                         </span>
                     </div>
-                    <p class="agro-kpi-value mb-2" data-animate-count="{{ total_checks }}">{{ total_checks }}</p>
+                    <p class="agro-kpi-value-sm mb-1">
+                        {% if d_count > 0 %}{{ '%.1f'|format(avg_conf) }}%{% else %}&mdash;{% endif %}
+                    </p>
                     <p class="small agro-text-secondary mb-0">
-                        {% if total_checks == 0 %}
-                            Ready to log your first crop or soil check
+                        {% if d_count == 0 %}
+                            Awaiting first leaf scan
+                        {% elif low_conf_count > 0 %}
+                            {{ low_conf_count }} flagged below 60%
                         {% else %}
-                            Balance across leaf screening and soil checks
+                            0 flagged below 60%
                         {% endif %}
                     </p>
                 </div>
-                <div class="mt-4 pt-3 agro-card-foot-sage">
-                    <div class="agro-split-track" aria-hidden="true">
-                        {% if total_checks > 0 %}
-                            <span class="agro-split-seg agro-split-leaf" data-animate-width="{{ disease_pct }}"></span>
-                            <span class="agro-split-seg agro-split-soil" data-animate-width="{{ fert_pct }}"></span>
+                <div class="mt-3 pt-3 agro-card-foot">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="agro-dash-meta">Screening reliability</span>
+                        {% if d_count == 0 %}
+                            <span class="agro-dash-meta font-mono-data">Pending</span>
+                        {% elif avg_conf >= 80 %}
+                            <span class="agro-kpi-tag agro-kpi-tag-ok font-mono-data">High</span>
+                        {% elif avg_conf >= 60 %}
+                            <span class="agro-kpi-tag agro-kpi-tag-warn font-mono-data">Moderate</span>
+                        {% else %}
+                            <span class="agro-kpi-tag agro-kpi-tag-danger font-mono-data">Review</span>
                         {% endif %}
                     </div>
-                    <div class="d-flex flex-wrap justify-content-between gap-2 mt-2 agro-dash-meta font-mono-data">
-                        <span class="agro-legend-item">
-                            <span class="agro-legend-dot agro-legend-leaf" aria-hidden="true"></span>
-                            Leaf {{ disease_pct }}%
+                    <div class="agro-progress-track" aria-hidden="true">
+                        <div class="agro-progress-fill {{ 'is-warn' if (d_count > 0 and avg_conf < 60) else '' }}" data-animate-width="{{ avg_conf if d_count > 0 else 0 }}"></div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Card 4: Soil Safety Status -->
+        <div class="col-sm-6 col-xl-3" data-reveal data-reveal-delay="4">
+            <article class="agro-card-sage agro-card-interactive agro-dash-kpi-v2 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="eyebrow-mono">Soil Safety</span>
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
                         </span>
-                        <span class="agro-legend-item">
-                            <span class="agro-legend-dot agro-legend-soil" aria-hidden="true"></span>
-                            Soil {{ fert_pct }}%
-                        </span>
+                    </div>
+                    <p class="agro-kpi-value-sm mb-1">
+                        {% if f_count > 0 %}{{ ns.approved }}<span class="agro-kpi-denom">/{{ f_count }}</span>{% else %}0{% endif %}
+                    </p>
+                    <p class="small agro-text-secondary mb-0">
+                        {% if f_count > 0 %}
+                            Approved &middot; Avg pH {{ '%.1f'|format(avg_ph) }}
+                        {% else %}
+                            Awaiting first soil check
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="mt-3 pt-3 agro-card-foot-sage">
+                    <div class="agro-kpi-chip-row mb-2 font-mono-data">
+                        <span class="agro-kpi-mini-pill agro-mini-ok">{{ ns.approved }} OK</span>
+                        <span class="agro-kpi-mini-pill agro-mini-warn">{{ ns.advisory }} Adv</span>
+                        {% if ns.rejected > 0 %}
+                            <span class="agro-kpi-mini-pill agro-mini-danger">{{ ns.rejected }} Out</span>
+                        {% endif %}
+                    </div>
+                    <div class="agro-progress-track" aria-hidden="true">
+                        <div class="agro-progress-fill" data-animate-width="{{ approved_pct }}"></div>
                     </div>
                 </div>
             </article>
         </div>
     </section>
 
-    <!-- Section 3: Summary Charts -->
+    <!-- Section 3: Primary Analytics (Leaf Screening Donut + Fertilizer Ranked Bars) -->
     <section class="row g-4">
         <div class="col-xl-6" data-reveal data-reveal-delay="1">
-            <article class="agro-card agro-panel-subtle p-4 h-100 d-flex flex-column">
-                <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+            <article class="agro-viz-card p-4 h-100 d-flex flex-column">
+                <div class="agro-viz-head mb-3">
                     <div class="d-flex align-items-start gap-3 min-w-0">
                         <span class="agro-icon-badge" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -151,9 +233,9 @@
                             </svg>
                         </span>
                         <div class="min-w-0">
-                            <h2 class="h5 fw-semibold mb-1">Disease Class Distribution</h2>
+                            <h2 class="h5 fw-semibold mb-1">Leaf Screening Mix</h2>
                             <p class="font-mono-data agro-dash-meta mb-0">
-                                Tomato &amp; Potato leaf screening counts
+                                Tomato &amp; Potato screening share
                             </p>
                         </div>
                     </div>
@@ -171,29 +253,23 @@
                                     <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
                                 </svg>
                             </span>
-                            <p class="small mb-0 agro-text-secondary">No disease scans logged yet.</p>
+                            <p class="small mb-0 agro-text-secondary">No leaf screenings logged yet.</p>
                             <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-outline btn-sm">Start First Scan</a>
                         </div>
                     {% else %}
-                        <div class="agro-chart-frame">
-                            <img
-                                src="{{ url_for('static', filename='charts/disease_summary.png') }}"
-                                class="img-fluid w-100 agro-chart-img"
-                                alt="Disease predictions summary bar chart"
-                            >
-                        </div>
+                        <div id="chartLeafDonut" class="agro-chart-mount"></div>
                     {% endif %}
                 </div>
 
                 <p class="small agro-text-secondary mb-0 mt-3 pt-3 agro-card-foot">
-                    Confirmed uploads and saved camera snapshots grouped by predicted leaf condition.
+                    Hover or focus any arc or legend row to inspect counts and share.
                 </p>
             </article>
         </div>
 
         <div class="col-xl-6" data-reveal data-reveal-delay="2">
-            <article class="agro-card agro-panel-subtle p-4 h-100 d-flex flex-column">
-                <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+            <article class="agro-viz-card p-4 h-100 d-flex flex-column">
+                <div class="agro-viz-head mb-3">
                     <div class="d-flex align-items-start gap-3 min-w-0">
                         <span class="agro-icon-badge" aria-hidden="true">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -202,9 +278,9 @@
                             </svg>
                         </span>
                         <div class="min-w-0">
-                            <h2 class="h5 fw-semibold mb-1">Fertilizer Category Distribution</h2>
+                            <h2 class="h5 fw-semibold mb-1">Fertilizer Recommendations</h2>
                             <p class="font-mono-data agro-dash-meta mb-0">
-                                Fertilizer recommendation counts
+                                Ranked recommendation categories
                             </p>
                         </div>
                     </div>
@@ -223,24 +299,224 @@
                             <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline btn-sm">Run Soil Check</a>
                         </div>
                     {% else %}
-                        <div class="agro-chart-frame">
-                            <img
-                                src="{{ url_for('static', filename='charts/fertilizer_summary.png') }}"
-                                class="img-fluid w-100 agro-chart-img"
-                                alt="Fertilizer recommendations summary bar chart"
-                            >
-                        </div>
+                        <div id="chartFertilizerBars" class="agro-chart-mount"></div>
                     {% endif %}
                 </div>
 
                 <p class="small agro-text-secondary mb-0 mt-3 pt-3 agro-card-foot">
-                    Cumulative recommendations across approved, advisory, and rejected soil-pH checks.
+                    Cumulative categories recommended across your saved soil evaluations.
                 </p>
             </article>
         </div>
     </section>
 
-    <!-- Section 4: Quick Workflow Strip -->
+    <!-- Section 4: Activity Trend Over Recorded Dates -->
+    <section class="agro-viz-card p-4" data-reveal data-reveal-delay="1">
+        <div class="agro-viz-head mb-3">
+            <div class="d-flex align-items-start gap-3 min-w-0">
+                <span class="agro-icon-badge" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <h2 class="h5 fw-semibold mb-1">Activity by Recorded Date</h2>
+                    <p class="font-mono-data agro-dash-meta mb-0">
+                        Daily leaf screenings compared with soil evaluations
+                    </p>
+                </div>
+            </div>
+            <span class="agro-dash-count-pill font-mono-data">
+                {{ trend_days }} active {{ 'day' if trend_days == 1 else 'days' }}
+            </span>
+        </div>
+
+        {% if trend_days == 0 %}
+            <div class="agro-empty-visual">
+                <p class="small mb-0 agro-text-secondary">No activity trend recorded yet. Run a scan or soil check to see daily totals.</p>
+                <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-outline btn-sm">Run Leaf Scan</a>
+            </div>
+        {% else %}
+            <div id="chartActivityTrend" class="agro-chart-mount"></div>
+        {% endif %}
+    </section>
+
+    <!-- Section 5: Screening Confidence & Soil pH Safety Splits -->
+    <section class="row g-4">
+        <div class="col-xl-6" data-reveal data-reveal-delay="1">
+            <article class="agro-viz-card p-4 h-100 d-flex flex-column">
+                <div class="agro-viz-head mb-3">
+                    <div class="d-flex align-items-start gap-3 min-w-0">
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="h5 fw-semibold mb-1">Confidence Breakdown</h2>
+                            <p class="font-mono-data agro-dash-meta mb-0">
+                                Leaf screening score tiers
+                            </p>
+                        </div>
+                    </div>
+                    <span class="agro-dash-count-pill font-mono-data">
+                        {% if d_count > 0 %}{{ '%.1f'|format(avg_conf) }}% avg{% else %}&mdash;{% endif %}
+                    </span>
+                </div>
+
+                <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                    {% if d_count == 0 %}
+                        <div class="agro-empty-visual">
+                            <p class="small mb-0 agro-text-secondary">Confidence tiers appear after your first leaf scan.</p>
+                        </div>
+                    {% else %}
+                        <div id="chartConfidenceSplit" class="agro-chart-mount"></div>
+                    {% endif %}
+                </div>
+            </article>
+        </div>
+
+        <div class="col-xl-6" data-reveal data-reveal-delay="2">
+            <article class="agro-viz-card p-4 h-100 d-flex flex-column">
+                <div class="agro-viz-head mb-3">
+                    <div class="d-flex align-items-start gap-3 min-w-0">
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="h5 fw-semibold mb-1">Soil pH Safety Zones</h2>
+                            <p class="font-mono-data agro-dash-meta mb-0">
+                                Acidic, optimal, and alkaline checks
+                            </p>
+                        </div>
+                    </div>
+                    <span class="agro-dash-count-pill font-mono-data">
+                        {% if f_count > 0 %}pH {{ '%.1f'|format(avg_ph) }} avg{% else %}&mdash;{% endif %}
+                    </span>
+                </div>
+
+                <div class="flex-grow-1 d-flex flex-column justify-content-center">
+                    {% if f_count == 0 %}
+                        <div class="agro-empty-visual">
+                            <p class="small mb-0 agro-text-secondary">Soil pH zones appear after your first soil evaluation.</p>
+                        </div>
+                    {% else %}
+                        <div id="chartSoilSafetySplit" class="agro-chart-mount"></div>
+                    {% endif %}
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Section 6: Crops/Soil Mix & Recent Activity Feed -->
+    <section class="row g-4">
+        <div class="col-xl-5" data-reveal data-reveal-delay="1">
+            <article class="agro-viz-card p-4 h-100 d-flex flex-column gap-4">
+                <div class="agro-viz-head">
+                    <div class="d-flex align-items-start gap-3 min-w-0">
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20"></path>
+                                <path d="M2 12h20"></path>
+                                <circle cx="12" cy="12" r="9"></circle>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="h5 fw-semibold mb-1">Crop &amp; Soil Mix</h2>
+                            <p class="font-mono-data agro-dash-meta mb-0">
+                                Distribution from soil evaluations
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if not crop_list and not soil_list %}
+                    <div class="agro-empty-visual flex-grow-1">
+                        <p class="small mb-0 agro-text-secondary">Crop and soil breakdowns appear after your first soil check.</p>
+                    </div>
+                {% else %}
+                    <div>
+                        <p class="agro-mix-heading font-mono-data mb-2">Crops Checked</p>
+                        <div id="chartCropMix" class="agro-chart-mount"></div>
+                    </div>
+                    <div class="pt-3 agro-card-foot">
+                        <p class="agro-mix-heading font-mono-data mb-2">Soil Types</p>
+                        <div id="chartSoilMix" class="agro-chart-mount"></div>
+                    </div>
+                {% endif %}
+            </article>
+        </div>
+
+        <div class="col-xl-7" data-reveal data-reveal-delay="2">
+            <article class="agro-viz-card p-4 h-100 d-flex flex-column">
+                <div class="agro-viz-head mb-3">
+                    <div class="d-flex align-items-start gap-3 min-w-0">
+                        <span class="agro-icon-badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="h5 fw-semibold mb-1">Recent Activity</h2>
+                            <p class="font-mono-data agro-dash-meta mb-0">
+                                Latest combined checks
+                            </p>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('main.history') }}" class="agro-inline-link font-mono-data text-nowrap">
+                        View All &rarr;
+                    </a>
+                </div>
+
+                {% if not recent_list %}
+                    <div class="agro-empty-visual flex-grow-1">
+                        <p class="small mb-0 agro-text-secondary">No recent checks yet. Start with a leaf scan or soil evaluation.</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <a href="{{ url_for('disease.detect_disease') }}" class="btn-agro-outline btn-sm">Scan Leaf</a>
+                            <a href="{{ url_for('fertilizer.recommend_fertilizer') }}" class="btn-agro-outline btn-sm">Soil Check</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <ul class="agro-recent-list flex-grow-1 mb-0">
+                        {% for item in recent_list %}
+                            {% set is_leaf = item.get('kind') == 'disease' %}
+                            {% set st = item.get('status', '') %}
+                            <li class="agro-recent-row">
+                                <span class="agro-recent-dot {{ 'is-leaf' if is_leaf else 'is-soil' }}" aria-hidden="true"></span>
+                                <div class="agro-recent-main min-w-0">
+                                    <div class="agro-recent-title text-truncate">{{ item.get('label', 'Record') }}</div>
+                                    <div class="agro-recent-meta font-mono-data">
+                                        <span>{{ 'Leaf Scan' if is_leaf else 'Soil Check' }}</span>
+                                        {% if item.get('crop') %}
+                                            <span>&middot; {{ item.get('crop') }}</span>
+                                        {% endif %}
+                                        {% if item.get('created_at') %}
+                                            <span>&middot; {{ item.get('created_at') }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="agro-recent-right">
+                                    <span class="agro-recent-metric font-mono-data">{{ item.get('metric', '—') }}</span>
+                                    <span class="agro-badge {{ 'agro-badge-rejected' if st == 'Outside Safe Range' else ('agro-badge-advisory' if (st == 'Approved with Advisory' or st == 'Needs Review' or st == 'Moderate') else 'agro-badge-approved') }}">
+                                        {{ st or 'Recorded' }}
+                                    </span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+
+    <!-- Section 7: Quick Workflow Strip -->
     <section class="row g-3" data-reveal>
         <div class="col-md-4">
             <a href="{{ url_for('disease.detect_disease') }}" class="agro-card agro-card-interactive agro-quick-tile h-100">
@@ -283,12 +559,16 @@
                 </span>
                 <div class="flex-grow-1 min-w-0">
                     <div class="agro-quick-title">Review Saved History</div>
-                    <div class="agro-quick-sub">Chronological log of all past checks</div>
+                    <div class="agro-quick-sub">Searchable log of all past checks</div>
                 </div>
                 <span class="agro-quick-arrow" aria-hidden="true">&rarr;</span>
             </a>
         </div>
     </section>
+
+    <script type="application/json" id="dashboardChartData">{{ (chart_data if chart_data else {}) | tojson }}</script>
 </div>
 {% endblock %}
-{% block scripts %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard-charts.js') }}" defer></script>
+{% endblock %}
