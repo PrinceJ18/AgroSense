@@ -78,6 +78,26 @@
   --shadow-sheet: 0 8px 20px rgba(25, 25, 25, 0.06);
   --shadow-fab: 0 8px 22px rgba(21, 128, 61, 0.28);
   --shadow-drawer: 0 14px 38px rgba(25, 25, 25, 0.14);
+
+  /* Native vector chart palette */
+  --chart-grid: #e5eae6;
+  --chart-track: #edf2ee;
+  --chart-axis-text: #6b7269;
+  --chart-series-1: #15803d;
+  --chart-series-2: #0f766e;
+  --chart-series-3: #a7561b;
+  --chart-series-4: #14532d;
+  --chart-series-5: #4f6d7a;
+  --chart-series-6: #65a30d;
+  --chart-leaf: #15803d;
+  --chart-soil: #a7561b;
+  --chart-good: #15803d;
+  --chart-warn: #d97706;
+  --chart-danger: #dc2626;
+  --chart-neutral: #9ca3af;
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.96);
+  --chart-tooltip-border: #d7e2d9;
+  --chart-tooltip-shadow: 0 10px 28px -8px rgba(20, 83, 45, 0.18), 0 2px 6px rgba(25, 25, 25, 0.06);
 }
 
 /* Dark mode semantic tokens */
@@ -136,6 +156,26 @@
   --shadow-fab: 0 0 24px rgba(0, 176, 147, 0.35), 0 10px 24px rgba(0, 0, 0, 0.5);
   --shadow-drawer: 0 22px 54px rgba(0, 0, 0, 0.65);
   --shadow-sheet: 0 12px 28px rgba(0, 0, 0, 0.45);
+
+  /* Native vector chart palette */
+  --chart-grid: rgba(148, 163, 184, 0.16);
+  --chart-track: #1b2434;
+  --chart-axis-text: #94a3b8;
+  --chart-series-1: #00b093;
+  --chart-series-2: #01c8f1;
+  --chart-series-3: #34d399;
+  --chart-series-4: #f59e0b;
+  --chart-series-5: #38bdf8;
+  --chart-series-6: #a78bfa;
+  --chart-leaf: #00b093;
+  --chart-soil: #01c8f1;
+  --chart-good: #00b093;
+  --chart-warn: #f59e0b;
+  --chart-danger: #f43f5e;
+  --chart-neutral: #475569;
+  --chart-tooltip-bg: rgba(17, 24, 39, 0.96);
+  --chart-tooltip-border: rgba(0, 176, 147, 0.35);
+  --chart-tooltip-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.72), 0 0 1px rgba(187, 255, 246, 0.25);
 }
 
 /* Base Reset & Typography */
@@ -3220,5 +3260,604 @@ html.agro-reveal-ready [data-reveal-delay="5"] {
   .agro-about-banner,
   .agro-about-notice {
     padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Executive Dashboard Vector Charts & Interactive Tooltips
+   ========================================================================== */
+
+.agro-viz-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.agro-viz-card:hover {
+  border-color: var(--border-sage);
+}
+
+[data-theme="dark"] .agro-viz-card {
+  background: rgba(19, 26, 38, 0.92);
+  box-shadow: inset 0 1px 0 rgba(187, 255, 246, 0.05);
+}
+
+/* Donut Layout */
+.agro-donut-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (min-width: 576px) {
+  .agro-donut-layout {
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.agro-donut-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+.agro-donut-svg {
+  width: 180px;
+  height: 180px;
+  display: block;
+  overflow: visible;
+}
+
+.agro-donut-track {
+  fill: none;
+  stroke: var(--chart-track);
+}
+
+.agro-donut-seg {
+  fill: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    stroke-dashoffset 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-width 180ms ease-out,
+    opacity 180ms ease-out;
+}
+
+.agro-donut-seg.is-active {
+  stroke-width: 26;
+}
+
+.agro-donut-seg.is-dimmed {
+  opacity: 0.32;
+}
+
+.agro-donut-seg:focus-visible {
+  stroke-width: 26;
+}
+
+.agro-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 28px;
+  pointer-events: none;
+}
+
+.agro-donut-center-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.agro-donut-center-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agro-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.agro-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
+}
+
+.agro-legend-row:hover,
+.agro-legend-row.is-active {
+  background: var(--bg-subtle);
+  border-color: var(--border-sage);
+}
+
+.agro-legend-row.is-dimmed {
+  opacity: 0.42;
+}
+
+.agro-legend-row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.agro-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.agro-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.agro-legend-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agro-legend-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.agro-legend-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agro-legend-pct {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Ranked Horizontal Bars */
+.agro-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.agro-rank-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  margin: -0.45rem -0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.agro-rank-row:hover,
+.agro-rank-row:focus-visible {
+  background: var(--bg-subtle);
+  border-color: var(--border-sage);
+  outline: none;
+}
+
+.agro-rank-row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.agro-rank-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.agro-rank-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agro-rank-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.agro-rank-meta strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agro-rank-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--chart-track);
+  overflow: hidden;
+}
+
+.agro-rank-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--chart-soil);
+  transition: width 620ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease-out;
+}
+
+.agro-rank-fill.is-leaf {
+  background: var(--chart-leaf);
+}
+
+.agro-rank-row:hover .agro-rank-fill {
+  filter: brightness(1.08);
+}
+
+/* Segmented Distribution Bars */
+.agro-seg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.agro-seg-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--chart-track);
+  overflow: hidden;
+  gap: 2px;
+}
+
+.agro-seg-slice {
+  height: 100%;
+  width: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 620ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease-out, opacity 150ms ease-out;
+}
+
+.agro-seg-slice:hover,
+.agro-seg-slice:focus-visible {
+  filter: brightness(1.12);
+  outline: none;
+}
+
+.agro-seg-slice.is-dimmed {
+  opacity: 0.38;
+}
+
+.agro-seg-legend {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 480px) {
+  .agro-seg-legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.agro-seg-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.agro-seg-tile:hover,
+.agro-seg-tile.is-active,
+.agro-seg-tile:focus-visible {
+  border-color: var(--border-sage);
+  background: var(--bg-card);
+  outline: none;
+}
+
+.agro-seg-tile:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.agro-seg-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.agro-seg-tile-label {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agro-seg-tile-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agro-seg-tile-pct {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 0.3rem;
+}
+
+.agro-stat-micro-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.agro-stat-micro-item strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+/* Activity Trend SVG */
+.agro-trend-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.agro-trend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.agro-trend-gridline {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.agro-trend-baseline {
+  stroke: var(--border-hairline);
+  stroke-width: 1;
+}
+
+.agro-trend-axis-label {
+  fill: var(--chart-axis-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.agro-trend-bar-leaf,
+.agro-trend-bar-soil {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease-out;
+}
+
+.agro-trend-bar-leaf {
+  fill: var(--chart-leaf);
+}
+
+.agro-trend-bar-soil {
+  fill: var(--chart-soil);
+}
+
+.agro-trend-bar-leaf.is-entering,
+.agro-trend-bar-soil.is-entering {
+  transform: scaleY(0);
+}
+
+.agro-trend-band {
+  fill: var(--bg-sage);
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+
+.agro-trend-hit {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.agro-trend-group:hover .agro-trend-band,
+.agro-trend-group:focus-within .agro-trend-band {
+  opacity: 1;
+}
+
+.agro-trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Compact Mix Rows (Crop & Soil) */
+.agro-mix-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.agro-mix-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Floating Glass Tooltip */
+.agro-chart-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1080;
+  max-width: 240px;
+  min-width: 148px;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--chart-tooltip-bg);
+  border: 1px solid var(--chart-tooltip-border);
+  box-shadow: var(--chart-tooltip-shadow);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.agro-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.agro-tooltip-title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+}
+
+.agro-tooltip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.agro-tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+}
+
+.agro-tooltip-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.agro-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.agro-tooltip-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .agro-donut-wrap,
+  .agro-donut-svg {
+    width: 164px;
+    height: 164px;
+  }
+
+  .agro-donut-center-val {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agro-donut-seg,
+  .agro-rank-fill,
+  .agro-seg-slice,
+  .agro-trend-bar-leaf,
+  .agro-trend-bar-soil,
+  .agro-chart-tooltip {
+    transition: none;
+  }
+
+  .agro-donut-seg.is-active,
+  .agro-donut-seg:focus-visible {
+    stroke-width: 22;
   }
 }
